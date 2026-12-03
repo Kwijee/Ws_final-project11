@@ -1,0 +1,24 @@
+<?php
+require_once 'includes/bootstrap.php'; require_app_access(); $pageTitle='Player profile'; $error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ verify_csrf(); $name=trim($_POST['full_name']??''); $email=strtolower(trim($_POST['email']??''));
+ if($name==='' || !filter_var($email,FILTER_VALIDATE_EMAIL)) $error='Enter your name and a valid email address.';
+ elseif(logged_in()){
+  $duplicate=$pdo->prepare('SELECT user_id FROM users WHERE email=? AND user_id<>?'); $duplicate->execute([$email,$_SESSION['user_id']]);
+  if($duplicate->fetch()) $error='That email address is already associated with another account.';
+  else{ $update=$pdo->prepare('UPDATE users SET full_name=?,email=? WHERE user_id=?'); $update->execute([$name,$email,$_SESSION['user_id']]); $_SESSION['full_name']=$name; $_SESSION['email']=$email; flash('Your profile was updated.'); header('Location: profile.php'); exit; }
+ }else{ $_SESSION['guest_name']=$name; $_SESSION['guest_email']=$email; $_SESSION['full_name']=$name; $_SESSION['email']=$email; flash('Your guest profile was updated.'); header('Location: profile.php'); exit; }
+}
+$profile=['full_name'=>app_name(),'email'=>$_SESSION['email']??$_SESSION['guest_email']??''];
+if(logged_in()){ $user=$pdo->prepare('SELECT full_name,email,role,created_at FROM users WHERE user_id=?'); $user->execute([$_SESSION['user_id']]); $profile=$user->fetch(); $_SESSION['email']=$profile['email']; }
+$owner=reservation_owner_sql(); $ownerValue=reservation_owner_value();
+$bookings=$pdo->prepare("SELECT r.*,c.court_name,p.status AS payment_status FROM bookings r JOIN courts c ON c.court_id=r.court_id LEFT JOIN payments p ON p.booking_id=r.booking_id WHERE $owner ORDER BY r.reservation_date DESC,r.start_time DESC LIMIT 10"); $bookings->execute([$ownerValue]); $history=$bookings->fetchAll();
+$stats=$pdo->prepare("SELECT COUNT(*) AS total,SUM(reservation_date>=CURDATE() AND status IN ('pending_payment','confirmed')) AS upcoming FROM bookings r WHERE $owner"); $stats->execute([$ownerValue]); $playerStats=$stats->fetch();
+require 'includes/header.php'; ?>
+<div class="app-layout"><section class="app-main"><div class="page-top"><div><span class="eyebrow">YOUR PLAYER CARD</span><h1>Player <em>profile.</em></h1><p class="muted">Update your details and keep track of your court time.</p></div><a class="btn btn-dark" href="logout.php">Log out ↗</a></div>
+<?php if($error): ?><div class="alert error"><?= e($error) ?></div><?php endif; ?>
+<div class="profile-layout"><section class="profile-card"><div class="profile-avatar"><?= e(strtoupper(substr($profile['full_name'],0,1))) ?></div><span class="eyebrow"><?= logged_in()?'PLAYER ACCOUNT':'GUEST BOOKING' ?></span><h2><?= e($profile['full_name']) ?></h2><p><?= e($profile['email']?:'Add an email address to manage your guest bookings') ?></p><div class="profile-stats"><div><strong><?= (int)($playerStats['total']??0) ?></strong><span>Bookings</span></div><div><strong><?= (int)($playerStats['upcoming']??0) ?></strong><span>Upcoming</span></div></div></section>
+<section class="table-card profile-settings"><div class="table-title"><h2>Account settings</h2><span><?= logged_in()?'Secure player profile':'Guest contact details' ?></span></div><form method="post" class="form-stack profile-form"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><label>Full name<input name="full_name" value="<?= e($profile['full_name']) ?>" maxlength="100" autocomplete="name" required></label><label>Email address<input type="email" name="email" value="<?= e($profile['email']) ?>" autocomplete="email" required></label><button class="btn btn-lime">Save profile ↗</button></form></section></div>
+<section class="table-card profile-history"><div class="table-title"><h2>Booking history</h2><span>Upcoming and past visits</span></div><div class="table-scroll"><table><thead><tr><th>COURT</th><th>DATE</th><th>TIME</th><th>BOOKING</th><th>PAYMENT</th></tr></thead><tbody><?php foreach($history as $booking): ?><tr><td><strong><?= e($booking['court_name']) ?></strong></td><td><?= e(date('M j, Y',strtotime($booking['reservation_date']))) ?></td><td><?= e(date('g:i A',strtotime($booking['start_time']))) ?>–<?= e(date('g:i A',strtotime($booking['end_time']))) ?></td><td><span class="status <?= e($booking['status']==='pending_payment'?'pending':$booking['status']) ?>"><?= $booking['reservation_date']<date('Y-m-d')?'Past':e(ucwords(str_replace('_',' ',$booking['status']))) ?></span></td><td><span class="status <?= e($booking['payment_status']??'pending') ?>"><?= e(ucfirst($booking['payment_status']??'pending')) ?></span></td></tr><?php endforeach; ?><?php if(!$history): ?><tr><td colspan="5" class="empty-state">Your bookings will appear here.</td></tr><?php endif; ?></tbody></table></div></section>
+</section></div>
+<?php require 'includes/app_nav.php'; require 'includes/footer.php'; ?>

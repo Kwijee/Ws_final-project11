@@ -250,6 +250,7 @@ th { font-size: 9px; letter-spacing: 1px; color: #8794a1; background: #fafbfd; p
 td { font-size: 11px; color: #596b7d; padding: 15px 17px; border-top: 1px solid #eff2f5 } td strong { color: var(--navy) }
 .status { display: inline-block; padding: 5px 9px; border-radius: 20px; font-size: 9px; font-weight: 800 }
 .status.confirmed { background: #edf8dc; color: #5b8418 } .status.cancelled { background: #fff0ed; color: #b44b38 }
+.status.open { background: #e4f7f2; color: #167f72 } .status.full { background: #fff0ed; color: #b44b38 }
 .link-button { border: 0; background: none; color: #b44b38; font-size: 11px; font-weight: 800; cursor: pointer }
 .empty-state { text-align: center; padding: 35px!important; color: #8a97a5 }
 .admin-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 15px }
@@ -289,6 +290,7 @@ td { font-size: 11px; color: #596b7d; padding: 15px 17px; border-top: 1px solid 
   .side-link { white-space: nowrap; padding: 10px; font-size: 11px }
   .app-main { padding: 28px 18px }
   .page-top { align-items: flex-start; gap: 15px; flex-direction: column }
+  .page-actions { width: 100% }
   .page-top h1, .app-main > h1 { font-size: 34px }
   .stat-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: 28px }
   .stat-card { padding: 15px } .stat-card > strong { font-size: 27px; margin: 6px 0 }
@@ -720,4 +722,298 @@ td { font-size: 11px; color: #596b7d; padding: 15px 17px; border-top: 1px solid 
 }
 @media (prefers-reduced-motion: reduce) {
   .welcome-paddle, .welcome-ball, .welcome-progress span { animation-duration: .01ms; animation-iteration-count: 1 }
+}
+
+:root {
+  --navy: #104c60;
+  --navy-deep: #073345;
+  --navy-mid: #17657a;
+  --lime: #70dfcf;
+  --lime-dark: #36bba9;
+  --paper: #f1f8f8;
+}
+body { background: #f6fbfb }
+.btn { border-radius: 12px }
+.btn-lime { color: #073c46; background: linear-gradient(135deg,#83ead8,#54cdbd) }
+.btn-dark { background: #104c60 }
+.hero { background: linear-gradient(100deg,rgba(4,38,53,.93),rgba(7,53,70,.73)),url('../img/court-hero.jpg') center/cover }
+.hero::after { border-color: #b6fff022; box-shadow: 0 0 0 40px #b6fff011,0 0 0 90px #b6fff00a }
+.hero-visual { background: linear-gradient(145deg,#145b68bb,#062a3dbb),url('../img/court-hero.jpg') center/cover }
+.feature-strip { background: #0c5261 }
+.feature-strip strong, .hero h1 em, .section h2 em { color: #79e1d2 }
+.section h2, .steps h3, .brand { color: #104c60 }
+.cta-band { background: linear-gradient(110deg,#0b4559,#147183); border-radius: 16px }
+.app-page { background: #f4fafa }
+.app-page .footer { display: none }
+.app-layout { display: block; min-height: calc(100vh - 40px); padding-bottom: 112px; background: transparent }
+.app-main { width: min(100%,1440px); margin: 0 auto; padding: 44px clamp(20px,5vw,76px) 36px; background: transparent }
+.app-main > h1 { margin-top: 8px }
+.page-top h1, .app-main > h1, .booking-heading h1 { color: #104c60 }
+.page-top h1 em, .app-main > h1 em, .booking-heading h1 em { color: #27ae9e }
+.eyebrow { color: #258f8c }
+.stat-grid { gap: 18px }
+.stat-card, .court-card, .table-card, .booking-form-card, .booking-preview, .profile-card, .event-card, .tournament-card {
+  border: 1px solid #e1efee;
+  border-radius: 16px;
+  box-shadow: 0 10px 32px #0b55600c;
+}
+.stat-card { padding: 24px; background: #fff }
+.stat-card > strong { color: #104c60 }
+.stat-dark { background: linear-gradient(140deg,#104c60,#187286); border: 0 }
+.stat-dark > strong { color: #8ceadc }
+.court-card { overflow: hidden; transition: transform .2s,box-shadow .2s }
+.court-card:hover, .event-card:hover, .tournament-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px #0b556018 }
+.court-info { padding: 16px }
+.court-info h3 { color: #104c60 }
+.court-number { position: absolute; top: 10px; left: 12px; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #104c60; background: #ffffffdc; font-weight: 800 }
+.court-availability.is-maintenance { color: #a76e1a }
+.court-availability.is-maintenance i { background: #e5a84b; box-shadow: 0 0 0 3px #e5a84b22 }
+.content-heading h2, .table-title h2 { color: #104c60 }
+.dashboard-stats { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.dashboard-columns { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(260px,.75fr); gap: 28px; align-items: start }
+.dashboard-section { min-width: 0 }
+.recent-panel { padding: 0 0 18px; border: 1px solid #e1efee; border-radius: 16px; background: #fff; box-shadow: 0 10px 32px #0b55600c }
+.recent-panel .content-heading { padding: 20px 20px 13px }
+.recent-list { padding: 0 18px 16px }
+.recent-booking { display: flex; align-items: center; gap: 11px; padding: 13px 0; border-top: 1px solid #edf4f3 }
+.recent-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #158a83; background: #e9f8f5 }
+.recent-booking div { display: grid; gap: 4px; min-width: 0; flex: 1 }
+.recent-booking strong { color: #164c5b; font-size: 11px }
+.recent-booking small { color: #83969e; font-size: 9px }
+.recent-booking .status { font-size: 8px }
+.recent-panel > .btn { width: calc(100% - 36px); margin: 0 18px; border-radius: 10px }
+.next-booking { border-radius: 14px; background: linear-gradient(105deg,#eaf9f6,#fff 70%); border-color: #d3efea }
+.next-booking-icon { color: #087b78; background: #d9f4ef }
+.ios-dock {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: max(14px,env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: min(670px,calc(100% - 30px));
+  padding: 9px;
+  border: 1px solid #ffffffb8;
+  border-radius: 25px;
+  background: #e9f9f3d9;
+  box-shadow: 0 15px 44px #0639442e,inset 0 1px #fff;
+  backdrop-filter: blur(24px) saturate(1.5);
+  transform: translateX(-50%);
+}
+.dock-item { position: relative; display: grid; justify-items: center; gap: 3px; flex: 1; min-width: 0; padding: 5px 3px 4px; border-radius: 17px; color: #66828a; transition: color .2s,background .2s,transform .2s }
+.dock-item > span { display: grid; place-items: center; min-width: 34px; height: 32px; border-radius: 12px; font-size: 23px; line-height: 1 }
+.dock-item small { font-size: 9px; font-weight: 700; white-space: nowrap }
+.dock-item:hover { transform: translateY(-3px); color: #0a6d72 }
+.dock-item.active { color: #087d77; background: #ffffffb5 }
+.dock-item.active > span { color: #087d77 }
+.dock-item.active::after { content: ""; position: absolute; bottom: -3px; width: 5px; height: 5px; border-radius: 50%; background: #31bfae }
+.app-main .page-top { margin-bottom: 26px }
+.page-actions { display: flex; flex-wrap: wrap; gap: 10px }
+.booking-layout { grid-template-columns: minmax(0,1.12fr) minmax(320px,.88fr); gap: 24px }
+.booking-form-card, .booking-preview { border-radius: 18px }
+.booking-field select, .booking-field input { border-radius: 10px }
+.booking-form-card .booking-form-title > span { border-radius: 12px; color: #087b78; background: #e3f7f3 }
+.booking-form-title h2, .booking-preview-title h2 { color: #104c60 }
+.date-strip { display: flex; gap: 8px; overflow-x: auto; padding: 3px 1px 8px }
+.date-chip { display: grid; justify-items: center; gap: 4px; flex: 1 0 56px; padding: 10px 5px; border: 1px solid #e0eceb; border-radius: 12px; background: #fff; color: #738a91; transition: .2s }
+.date-chip small { font-size: 9px; font-weight: 700 }
+.date-chip strong { color: #164c5b; font: 800 17px "Manrope" }
+.date-chip:hover, .date-chip.selected { border-color: #49c9b9; background: #e9faf6; color: #087b78 }
+.date-chip.selected strong { color: #087b78 }
+.time-slot-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px }
+.time-slot { display: grid; gap: 5px; min-height: 55px; padding: 8px; border: 1px solid #dcebe8; border-radius: 10px; color: #164c5b; background: #f7fcfb; text-align: left; cursor: pointer; transition: .18s }
+.time-slot span { font-size: 11px; font-weight: 800 }
+.time-slot small { color: #758b91; font-size: 8px }
+.time-slot.available:hover, .time-slot.selected { border-color: #41bcae; background: #e2f8f3; box-shadow: 0 0 0 2px #41bcae20 }
+.time-slot.selected { color: #086c69 }
+.time-slot.unavailable, .time-slot.passed { border-color: #edf0ef; color: #a3adad; background: #f3f5f4; cursor: not-allowed }
+.time-slot.unavailable small, .time-slot.passed small { color: #9da8a7 }
+.slot-legend { display: flex; align-items: center; gap: 7px; color: #85979b; font-size: 8px }
+.slot-legend i { width: 8px; height: 8px; margin-left: 5px; border-radius: 3px }
+.legend-available { background: #b1eade }.legend-selected { background: #45beae }.legend-unavailable { background: #d9dfdd }
+.guest-details { display: grid; gap: 12px; padding: 15px; border: 1px solid #dcefeb; border-radius: 12px; background: #f8fcfb }
+.guest-details > strong { color: #164c5b; font: 800 13px "Manrope" }
+.guest-details > p { margin: -7px 0 0; color: #84969a; font-size: 10px }
+.booking-submit { border-radius: 11px }
+.booking-submit:disabled { filter: grayscale(.25); opacity: .58; cursor: not-allowed; transform: none }
+.booking-art { background: linear-gradient(0deg,#07394b66,#07394b22),url('../img/court-hero.jpg') center/cover }
+.booking-duration strong { color: #128e83 }
+.auth-page { background: #f0f8f7 }
+.auth-shell { background: radial-gradient(circle at 82% 18%,#a7eee144,transparent 25%),linear-gradient(135deg,#f3fbfa,#e7f4f4) }
+.auth-card { border-radius: 20px; border-color: #e0efed; box-shadow: 0 25px 70px #073d4a19 }
+.auth-card h1 { color: #104c60 }
+.auth-card h1 em { color: #20ab9a }
+.form-stack label { gap: 8px }
+.input-icon { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 13px; border: 1px solid #dce9e7; border-radius: 10px; color: #62a39d; background: #fff; font-size: 15px }
+.input-icon input { min-width: 0; min-height: 44px; padding: 0; border: 0; box-shadow: none!important; outline: 0; flex: 1 }
+.input-icon:focus-within { border-color: #4fc4b6; box-shadow: 0 0 0 3px #4fc4b61b }
+.password-toggle { padding: 5px; border: 0; color: #789096; background: transparent; cursor: pointer }
+.auth-options { display: flex; justify-content: flex-end; margin-top: -7px; font-size: 11px }
+.auth-options a, .auth-foot a { color: #128d83 }
+.auth-card .btn { border-radius: 11px }
+.booking-modal { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 20px; visibility: hidden; opacity: 0; transition: opacity .22s,visibility .22s }
+.booking-modal.is-open { visibility: visible; opacity: 1 }
+.booking-modal-backdrop { position: absolute; inset: 0; background: #062b38b8; backdrop-filter: blur(5px) }
+.booking-modal-card { position: relative; width: min(100%,470px); padding: 38px; border: 1px solid #e1efed; border-radius: 22px; background: #fff; box-shadow: 0 25px 90px #001c2e55; transform: translateY(12px) scale(.98); transition: transform .22s }
+.booking-modal.is-open .booking-modal-card { transform: translateY(0) scale(1) }
+.booking-modal-card .brand { margin-bottom: 32px }
+.booking-modal-card h2 { margin: 0 0 9px; color: #104c60; font: 800 28px "Manrope"; letter-spacing: -1px }
+.booking-modal-card p { margin: 0; color: #748990; font-size: 13px; line-height: 1.7 }
+.modal-close { position: absolute; top: 14px; right: 16px; width: 36px; height: 36px; border: 0; border-radius: 50%; color: #678088; background: #f0f7f6; font-size: 25px; cursor: pointer }
+.modal-actions { display: grid; gap: 10px; margin-top: 24px }
+.modal-actions .btn { width: 100%; min-height: 49px; border-radius: 11px }
+.guest-link { padding: 13px; color: #147d78; text-align: center; font-size: 12px; font-weight: 800 }
+.guest-link span { margin-left: 6px }
+.modal-open { overflow: hidden }
+.event-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px }
+.event-card { display: flex; gap: 18px; padding: 22px; background: #fff; transition: transform .2s,box-shadow .2s }
+.event-date { display: grid; align-content: center; justify-items: center; flex: 0 0 62px; height: 70px; border-radius: 15px; color: #16877e; background: #e5f8f4 }
+.event-date strong { font: 800 25px "Manrope" }.event-date span { font-size: 10px; font-weight: 800; text-transform: uppercase }
+.event-main { flex: 1; min-width: 0 }
+.event-main h2 { margin: 5px 0 9px; color: #104c60; font: 800 19px "Manrope" }
+.event-main > p { margin: 6px 0; color: #72878e; font-size: 11px; line-height: 1.6 }
+.event-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0; color: #258c82; font-size: 11px; font-weight: 800 }
+.event-meta small { color: #819499; font-size: 9px; font-weight: 500 }
+.spots-indicator { color: #73898e; font-size: 10px }
+.event-join-form { display: grid; gap: 10px; margin-top: 14px }
+.event-join-form .btn { justify-self: start; border-radius: 10px }
+.guest-inline-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.guest-inline-fields input { min-width: 0; width: 100%; padding: 10px; border: 1px solid #dce9e7; border-radius: 8px; font-size: 11px }
+.tournament-card { overflow: hidden; background: #fff }
+.tournament-art { display: flex; align-items: center; justify-content: space-between; min-height: 110px; padding: 22px; color: #fff; background: linear-gradient(115deg,#0d5365,#269c9b) }
+.tournament-art span { font-size: 38px }.tournament-art small { padding: 8px 11px; border: 1px solid #ffffff55; border-radius: 9px; background: #ffffff18; font-size: 10px; font-weight: 800 }
+.tournament-card .event-main { padding: 20px }
+.tournament-description { min-height: 35px }
+.empty-card { grid-column: 1/-1; padding: 35px; border: 1px dashed #cfe4e1; border-radius: 16px; color: #71878d; text-align: center; background: #fff }
+.empty-card h2 { color: #104c60; font: 800 19px "Manrope" }
+.profile-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 18px; margin-bottom: 24px }
+.profile-card { padding: 26px; background: linear-gradient(145deg,#fff,#f1fbf9); text-align: center }
+.profile-avatar { display: grid; place-items: center; width: 70px; height: 70px; margin: 0 auto 15px; border: 4px solid #fff; border-radius: 50%; color: #087b78; background: #c9f0e9; box-shadow: 0 6px 18px #104c6015; font: 800 26px "Manrope" }
+.profile-card h2 { margin: 6px 0; color: #104c60; font: 800 21px "Manrope" }
+.profile-card > p { margin: 0; color: #7b8f94; font-size: 11px; overflow-wrap: anywhere }
+.profile-stats { display: flex; justify-content: center; gap: 50px; margin-top: 23px; padding-top: 17px; border-top: 1px solid #e5f0ee }
+.profile-stats div { display: grid; gap: 4px }
+.profile-stats strong { color: #128d83; font: 800 19px "Manrope" }
+.profile-stats span { color: #809397; font-size: 9px }
+.profile-settings { align-self: stretch }
+.profile-form { padding: 22px }
+.profile-form .btn { justify-self: start; border-radius: 10px }
+.profile-history { overflow: hidden }
+
+@media (max-width: 900px) {
+ .dashboard-columns { grid-template-columns: 1fr }
+ .recent-panel { order: 2 }
+ .booking-layout { grid-template-columns: 1fr }
+ .booking-preview { order: 2 }
+ .event-grid { grid-template-columns: 1fr }
+}
+@media (max-width: 640px) {
+ .app-layout { padding-bottom: 102px }
+ .app-main { padding: 28px 17px 30px }
+ .dashboard-stats { grid-template-columns: 1fr }
+ .dashboard-columns { gap: 22px }
+ .court-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px }
+ .court-info { align-items: flex-start; padding: 11px }
+ .court-info h3 { font-size: 12px }
+ .court-info p { font-size: 9px; line-height: 1.5 }
+ .court-info .round-arrow { flex: 0 0 28px }
+ .court-art { height: 98px }
+ .ios-dock { width: calc(100% - 18px); bottom: max(7px,env(safe-area-inset-bottom)); gap: 0; padding: 6px 4px; border-radius: 22px }
+ .dock-item { padding: 5px 1px }
+ .dock-item > span { min-width: 29px; height: 27px; font-size: 21px }
+ .dock-item small { font-size: 8px }
+ .booking-main { padding: 26px 15px 30px }
+ .booking-layout { gap: 14px }
+ .time-slot-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+ .slot-legend { flex-wrap: wrap }
+ .profile-layout { grid-template-columns: 1fr }
+ .event-card { padding: 16px; gap: 12px }
+ .event-date { flex-basis: 52px; height: 61px }
+ .event-main h2 { font-size: 17px }
+ .guest-inline-fields { grid-template-columns: 1fr }
+ .booking-modal-card { padding: 31px 23px }
+ .booking-modal-card h2 { font-size: 24px }
+}
+
+.staff-login { color: #63828a; font-size: 10px; font-weight: 800 }
+.dock-item svg { width: 23px; height: 23px; margin: 4px 0 5px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.court-booking-form { display: grid; gap: 20px }
+.schedule-card, .payment-section { display: grid; gap: 20px; padding: clamp(20px,3vw,34px); border: 1px solid #e1efee; border-radius: 18px; background: #fff; box-shadow: 0 10px 32px #0b55600c }
+.schedule-card .booking-form-title, .payment-section .booking-form-title { margin: 0; padding-bottom: 17px }
+.schedule-card > .booking-field { max-width: 620px }
+.time-slot-grid { grid-template-columns: repeat(4,minmax(0,1fr)) }
+.payment-section { scroll-margin-top: 20px; background: linear-gradient(150deg,#fff,#f8fcfb) }
+.payment-review { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; padding: 18px; border: 1px solid #e2efed; border-radius: 13px; background: #f7fbfa }
+.payment-review > div { display: grid; gap: 7px; min-width: 0 }
+.payment-review span, .payment-status > span { color: #84999c; font-size: 8px; font-weight: 800; letter-spacing: 1px }
+.payment-review strong { color: #164c5b; font-size: 12px; overflow-wrap: anywhere }
+.payment-review > div:last-child strong { color: #16877e; font: 800 17px "Manrope" }
+.payment-status { display: grid; gap: 6px; padding: 13px 15px; border-left: 3px solid #50bdad; border-radius: 7px; background: #edf9f6 }
+.payment-status strong { color: #167f72; font: 800 12px "Manrope" }
+.payment-status small { color: #758b8e; font-size: 10px; line-height: 1.55 }
+.payment-section .booking-submit { justify-self: start; min-width: min(100%,290px) }
+.booking-submit:disabled { filter: grayscale(.25); opacity: .58; cursor: not-allowed; transform: none }
+.status.pending { color: #8c671c; background: #fff5da }
+.status.paid { color: #18764d; background: #e5f7ed }
+.status.failed { color: #a63e2b; background: #fff0ed }
+.status.refunded { color: #5b62a0; background: #edeeff }
+.status.pending_payment { color: #8c671c; background: #fff5da }
+.admin-topbar { position: sticky; z-index: 25; top: 0; display: flex; align-items: center; gap: 24px; min-height: 72px; padding: 10px clamp(16px,4vw,55px); border-bottom: 1px solid #e4efee; background: #ffffffed; backdrop-filter: blur(18px) }
+.admin-topbar .brand { flex: 0 0 auto }
+.admin-topbar .brand > small { margin-left: 8px; padding: 4px 6px; border-radius: 5px; color: #147f77; background: #e4f7f3; font: 800 8px "DM Sans"; letter-spacing: .8px }
+.admin-topbar nav { display: flex; align-items: center; gap: 5px; min-width: 0; overflow-x: auto; margin: 0 auto }
+.admin-topbar nav a { flex: 0 0 auto; padding: 10px 12px; border-radius: 9px; color: #647d83; font-size: 10px; font-weight: 800; transition: .18s }
+.admin-topbar nav a:hover, .admin-topbar nav a.active { color: #087b78; background: #e8f8f5 }
+.admin-user { display: flex; align-items: center; gap: 12px; color: #6a8186; font-size: 10px; white-space: nowrap }
+.admin-user a { color: #147f77; font-weight: 800 }
+.admin-main { width: min(100%,1480px); padding-top: 34px }
+.admin-stats { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 24px }
+.admin-add-panel { margin-bottom: 18px; padding: 15px; border: 1px solid #e1efee; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px #0b55600a }
+.admin-add-panel > summary { display: inline-flex; cursor: pointer; list-style: none }
+.admin-add-panel > summary::-webkit-details-marker { display: none }
+.admin-form-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: end; gap: 12px; padding-top: 16px }
+.admin-form-grid label, .admin-edit-form label, .admin-court-form label { display: grid; gap: 6px; color: #526c73; font-size: 10px; font-weight: 800 }
+.admin-form-grid input, .admin-form-grid select, .admin-edit-form input, .admin-edit-form select, .admin-court-form input, .admin-court-form select, .admin-filter input, .admin-filter select { min-width: 0; width: 100%; min-height: 40px; padding: 9px 10px; border: 1px solid #dce9e7; border-radius: 8px; color: #234b56; background: #fff; font: 500 11px "DM Sans" }
+.admin-form-grid small { color: #788e93; font-size: 9px; line-height: 1.5 }
+.admin-filter { display: flex; align-items: center; gap: 9px; margin: 16px 0; padding: 13px; border: 1px solid #e1efee; border-radius: 12px; background: #fff }
+.admin-filter input[name="q"] { flex: 1; min-width: 170px }
+.admin-filter .btn { min-height: 40px; padding: 9px 14px; border-radius: 8px }
+.admin-row-actions { display: flex; align-items: flex-start; gap: 7px; min-width: 165px!important; white-space: normal }
+.admin-row-actions > form, .admin-row-actions > details { position: relative; flex: 0 0 auto }
+.admin-row-actions details > summary { list-style: none; cursor: pointer }
+.admin-row-actions details > summary::-webkit-details-marker { display: none }
+.admin-edit-form { position: absolute; z-index: 15; top: 26px; right: 0; display: grid; gap: 10px; width: min(300px,80vw); max-height: 65vh; overflow: auto; padding: 14px; border: 1px solid #dcebe8; border-radius: 12px; background: #fff; box-shadow: 0 14px 35px #0c3f4b24; white-space: normal }
+.admin-edit-form .btn { justify-self: start }
+.admin-court-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px }
+.admin-court-card { position: relative; padding: 18px; border: 1px solid #e1efee; border-radius: 15px; background: #fff; box-shadow: 0 8px 24px #0b55600a }
+.admin-court-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px }
+.admin-court-header .court-number { position: static }
+.admin-court-form { gap: 13px; margin: 0 0 10px }
+.admin-court-form > p { margin: 0; font-size: 10px }
+.admin-court-form .btn { justify-self: start }
+.admin-court-card > form:last-child { padding-top: 7px; border-top: 1px solid #edf3f2 }
+.admin-topbar + .app-layout { min-height: calc(100vh - 72px) }
+.admin-page .ios-dock { display: none }
+
+@media (max-width: 1050px) {
+ .admin-topbar { flex-wrap: wrap; gap: 7px 16px; padding: 10px 16px }
+ .admin-topbar nav { order: 3; width: 100%; margin: 0 }
+ .admin-user { margin-left: auto }
+ .admin-court-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 640px) {
+ .time-slot-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+ .payment-review { grid-template-columns: repeat(2,minmax(0,1fr)) }
+ .payment-section .booking-submit { width: 100% }
+ .admin-stats { grid-template-columns: repeat(2,minmax(0,1fr)) }
+ .admin-stats .stat-card { padding: 14px }
+ .admin-stats .stat-card > strong { font-size: 23px }
+ .admin-form-grid { grid-template-columns: 1fr }
+ .admin-filter { flex-wrap: wrap }
+ .admin-filter input[name="q"] { flex-basis: 100% }
+ .admin-court-grid { grid-template-columns: 1fr }
+ .admin-user > span { display: none }
+ .schedule-card, .payment-section { padding: 18px 14px }
 }

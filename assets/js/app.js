@@ -1,14 +1,58 @@
+const navigationEntry = performance.getEntriesByType('navigation')[0];
+const currentFile = window.location.pathname.split('/').pop();
+if (navigationEntry?.type === 'reload' && currentFile !== '' && currentFile !== 'landing.php') {
+  window.location.replace('landing.php');
+}
+
 document.querySelectorAll('form[data-confirm]').forEach(form => {
   form.addEventListener('submit', event => {
     if (!window.confirm(form.dataset.confirm)) event.preventDefault();
   });
 });
+
 document.querySelectorAll('input[type="date"]').forEach(input => {
-  if (!input.min) input.min = new Date().toISOString().slice(0, 10);
+  if (!input.min) {
+    const now = new Date();
+    input.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
 });
 
+document.querySelectorAll('[data-password-toggle]').forEach(toggle => {
+  toggle.addEventListener('click', () => {
+    const input = toggle.parentElement.querySelector('input');
+    const visible = input.type === 'password';
+    input.type = visible ? 'text' : 'password';
+    toggle.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+  });
+});
+
+const bookingModal = document.querySelector('#booking-modal');
+if (bookingModal) {
+  const openModal = () => {
+    bookingModal.classList.add('is-open');
+    bookingModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+  };
+  const closeModal = () => {
+    bookingModal.classList.remove('is-open');
+    bookingModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  };
+  document.querySelectorAll('[data-open-booking]').forEach(button => {
+    button.addEventListener('click', () => {
+      openModal();
+      bookingModal.querySelector('.modal-close').focus();
+    });
+  });
+  window.setTimeout(openModal, 250);
+  bookingModal.querySelectorAll('[data-close-booking]').forEach(button => button.addEventListener('click', closeModal));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && bookingModal.classList.contains('is-open')) closeModal();
+  });
+}
+
 document.documentElement.classList.add('motion-ready');
-const revealItems = document.querySelectorAll('.hero-copy, .hero-visual, .feature-strip, .section-heading, .steps article, .cta-band, .page-top, .stat-card, .content-heading, .court-card, .next-booking, .table-card, .booking-panel, .booking-heading, .booking-form-card, .booking-preview, .admin-grid');
+const revealItems = document.querySelectorAll('.hero-copy, .hero-visual, .feature-strip, .section-heading, .steps article, .cta-band, .page-top, .stat-card, .content-heading, .court-card, .next-booking, .table-card, .booking-form-card, .booking-preview, .event-card, .tournament-card, .profile-card');
 revealItems.forEach(item => item.classList.add('reveal'));
 
 if ('IntersectionObserver' in window) {
@@ -40,59 +84,52 @@ if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   });
 }
 
-const welcomeScreen = document.querySelector('#welcome-screen');
-if (welcomeScreen) {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const delay = reducedMotion ? 700 : Number(welcomeScreen.dataset.redirectDelay || 6000);
-  window.setTimeout(() => window.location.replace('dashboard.php'), delay);
-}
-
 const bookingForm = document.querySelector('#booking-form');
 if (bookingForm) {
   const court = bookingForm.querySelector('#booking-court');
   const date = bookingForm.querySelector('#booking-date');
-  const start = bookingForm.querySelector('#booking-start');
-  const end = bookingForm.querySelector('#booking-end');
+  const selectedSlot = bookingForm.querySelector('#booking-time-slot');
+  const paymentMethod = bookingForm.querySelector('#payment-method');
+  const confirmPayment = bookingForm.querySelector('#confirm-payment');
   const summaryCourt = document.querySelector('#summary-court');
   const summaryDate = document.querySelector('#summary-date');
-  const summaryStart = document.querySelector('#summary-start');
-  const summaryEnd = document.querySelector('#summary-end');
-  const summaryDuration = document.querySelector('#summary-duration');
-
-  const updateBookingSummary = () => {
+  const summaryTime = document.querySelector('#summary-time');
+  const summaryPrice = document.querySelector('#summary-price');
+  const paymentStatus = document.querySelector('#payment-status');
+  const slots = Array.from(bookingForm.querySelectorAll('.time-slot'));
+  const formatTime = time => {
+    const [hour, minute] = time.split(':').map(Number);
+    const date = new Date(2000, 0, 1, hour, minute);
+    return date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  };
+  const updatePaymentSummary = () => {
     if (court && summaryCourt) summaryCourt.textContent = court.selectedOptions[0]?.textContent || 'No court selected';
     if (date && summaryDate) {
-      if (!date.value) {
-        summaryDate.textContent = 'Choose a date';
-      } else {
-        const [year, month, day] = date.value.split('-').map(Number);
-        summaryDate.textContent = new Date(year, month - 1, day).toLocaleDateString(undefined, {
-          weekday: 'short',
-          month: 'short',
-          day: 'numeric'
-        });
-      }
+      const [year, month, day] = date.value.split('-').map(Number);
+      summaryDate.textContent = new Date(year, month - 1, day).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
     }
-
-    if (start && end) {
-      Array.from(end.options).forEach(option => {
-        option.disabled = option.value <= start.value;
-      });
-      if (end.selectedOptions[0]?.disabled) {
-        const nextAvailable = Array.from(end.options).find(option => !option.disabled);
-        if (nextAvailable) end.value = nextAvailable.value;
-      }
-      if (summaryStart) summaryStart.textContent = start.selectedOptions[0]?.textContent || '—';
-      if (summaryEnd) summaryEnd.textContent = end.selectedOptions[0]?.textContent || '—';
-      if (summaryDuration) {
-        const duration = Number(end.value.slice(0, 2)) - Number(start.value.slice(0, 2));
-        summaryDuration.textContent = duration > 0 ? `${duration} ${duration === 1 ? 'hour' : 'hours'}` : 'Choose a time';
-      }
-    }
+    const slot = slots.find(item => item.dataset.time === selectedSlot.value && !item.disabled);
+    if (summaryTime) summaryTime.textContent = slot ? `${formatTime(slot.dataset.time)} – ${formatTime(slot.dataset.end)}` : 'Select an available slot';
+    if (summaryPrice) summaryPrice.textContent = slot ? `$${slot.dataset.price}.00` : 'Select a slot';
+    const canConfirm = Boolean(slot && paymentMethod.value);
+    if (confirmPayment) confirmPayment.disabled = !canConfirm;
+    if (paymentStatus) paymentStatus.textContent = slot && paymentMethod.value ? 'Pending verification' : 'Pending selection';
   };
 
-  [court, date, start, end].forEach(field => {
-    if (field) field.addEventListener('change', updateBookingSummary);
+  if (court) court.addEventListener('change', () => {
+    const params = new URLSearchParams({ court_id: court.value, date: date.value });
+    window.location.href = `book.php?${params.toString()}`;
   });
-  updateBookingSummary();
+  slots.forEach(slot => slot.addEventListener('click', () => {
+    if (slot.disabled) return;
+    selectedSlot.value = slot.dataset.time;
+    slots.forEach(item => item.classList.toggle('selected', item === slot));
+    updatePaymentSummary();
+  }));
+  if (paymentMethod) paymentMethod.addEventListener('change', updatePaymentSummary);
+  if (selectedSlot.value) {
+    const initialSlot = slots.find(item => item.dataset.time === selectedSlot.value && !item.disabled);
+    if (!initialSlot) selectedSlot.value = '';
+  }
+  updatePaymentSummary();
 }
