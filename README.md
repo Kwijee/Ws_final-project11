@@ -6,7 +6,7 @@ PHP + MySQL (PDO) pickleball court reservations for XAMPP.
 1. Place this project folder inside `C:\xampp\htdocs\`.
 2. Start Apache and MySQL in the XAMPP Control Panel.
 3. Open `http://localhost/phpmyadmin`.
-4. Import `database.sql` from this project folder. It creates the five courts and sample events, and migrates legacy reservations into the bookings table. It is safe to re-import.
+4. Import `database.sql` from this project folder. It creates the five courts and sample events, migrates legacy reservations and payment methods, and is safe to re-import.
 5. If your MySQL root account has a password, update `config/database.php`.
 6. Visit `http://localhost/Ws_final-project/`. Apache serves the landing page first; direct `index.php` is the user dashboard.
 
@@ -19,9 +19,9 @@ PHP + MySQL (PDO) pickleball court reservations for XAMPP.
 ## Included
 - Responsive landing page with an automatically displayed booking access modal; refreshing app pages returns to the landing page
 - Sign in, account creation, and guest booking
-- Five separately selectable courts, 8:00 AM–midnight hourly availability, and peak/off-peak pricing
+- Five separately selectable courts, any future booking date, consecutive hourly bookings from 8:00 AM–midnight, and peak/off-peak pricing
 - Database-backed dashboard, booking history, rescheduling, cancellation, and guest ownership
-- Payment records and admin audit history; bookings remain pending until an administrator verifies payment
+- Pay-at-venue selection with online payment disabled until launch; bookings remain pending until an administrator verifies payment
 - Open Play sessions and tournament registration
 - Player profile and booking statistics
 - Admin court and reservation management

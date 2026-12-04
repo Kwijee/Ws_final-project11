@@ -45,7 +45,7 @@ button, input, select { font-family: inherit }
   color: var(--navy);
 }
 .brand > span:not(.brand-mark) { color: var(--navy) }
-.brand > strong { color: #91c934; font-weight: 800 }
+.brand > strong { color: #0e3a68; font-weight: 800 }
 .brand-mark {
   display: grid;
   place-items: center;
@@ -60,8 +60,8 @@ button, input, select { font-family: inherit }
   transform: rotate(-28deg);
 }
 .brand-mark::first-letter { transform: rotate(28deg) }
-.app-page .brand, .app-page .brand > span:not(.brand-mark) { color: #fff }
-.app-page .brand-mark { border-color: #dfffae; box-shadow: 0 0 0 1px #dfffae44 }
+.app-page .brand, .app-page .brand > span:not(.brand-mark) { color: #54cdbd }
+.app-page .brand-mark { border-color: #123f70; box-shadow: 0 0 0 1px #dfffae44 }
 .topbar nav { display: flex; gap: 34px; color: #617083; font-size: 13px; font-weight: 700 }
 .app-page .topbar nav { display: none }
 .top-actions { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700 }
@@ -814,7 +814,7 @@ body { background: #f6fbfb }
 .booking-layout { grid-template-columns: minmax(0,1.12fr) minmax(320px,.88fr); gap: 24px }
 .booking-form-card, .booking-preview { border-radius: 18px }
 .booking-field select, .booking-field input { border-radius: 10px }
-.booking-form-card .booking-form-title > span { border-radius: 12px; color: #087b78; background: #e3f7f3 }
+.booking-form-card .booking-form-title > span { border-radius: 12px; color: #087b78; background: #161616 }
 .booking-form-title h2, .booking-preview-title h2 { color: #104c60 }
 .date-strip { display: flex; gap: 8px; overflow-x: auto; padding: 3px 1px 8px }
 .date-chip { display: grid; justify-items: center; gap: 4px; flex: 1 0 56px; padding: 10px 5px; border: 1px solid #e0eceb; border-radius: 12px; background: #fff; color: #738a91; transition: .2s }
@@ -839,7 +839,7 @@ body { background: #f6fbfb }
 .booking-submit { border-radius: 11px }
 .booking-submit:disabled { filter: grayscale(.25); opacity: .58; cursor: not-allowed; transform: none }
 .booking-art { background: linear-gradient(0deg,#07394b66,#07394b22),url('../img/court-hero.jpg') center/cover }
-.booking-duration strong { color: #128e83 }
+.booking-duration strong { color: #a9e6e0 }
 .auth-page { background: #f0f8f7 }
 .auth-shell { background: radial-gradient(circle at 82% 18%,#a7eee144,transparent 25%),linear-gradient(135deg,#f3fbfa,#e7f4f4) }
 .auth-card { border-radius: 20px; border-color: #e0efed; box-shadow: 0 25px 70px #073d4a19 }
@@ -849,14 +849,17 @@ body { background: #f6fbfb }
 .input-icon { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 13px; border: 1px solid #dce9e7; border-radius: 10px; color: #62a39d; background: #fff; font-size: 15px }
 .input-icon input { min-width: 0; min-height: 44px; padding: 0; border: 0; box-shadow: none!important; outline: 0; flex: 1 }
 .input-icon:focus-within { border-color: #4fc4b6; box-shadow: 0 0 0 3px #4fc4b61b }
-.password-toggle { padding: 5px; border: 0; color: #789096; background: transparent; cursor: pointer }
+.password-toggle { display: grid; place-items: center; padding: 5px; border: 0; color: #789096; background: transparent; cursor: pointer }
+.password-toggle svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.password-toggle .password-eye-off, .password-toggle.is-visible .password-eye { display: none }
+.password-toggle.is-visible .password-eye-off { display: block }
 .auth-options { display: flex; justify-content: flex-end; margin-top: -7px; font-size: 11px }
 .auth-options a, .auth-foot a { color: #128d83 }
 .auth-card .btn { border-radius: 11px }
 .booking-modal { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 20px; visibility: hidden; opacity: 0; transition: opacity .22s,visibility .22s }
 .booking-modal.is-open { visibility: visible; opacity: 1 }
-.booking-modal-backdrop { position: absolute; inset: 0; background: #062b38b8; backdrop-filter: blur(5px) }
-.booking-modal-card { position: relative; width: min(100%,470px); padding: 38px; border: 1px solid #e1efed; border-radius: 22px; background: #fff; box-shadow: 0 25px 90px #001c2e55; transform: translateY(12px) scale(.98); transition: transform .22s }
+.booking-modal-backdrop { position: absolute; inset: 0; background: #ffffffb8; backdrop-filter: blur(5px) }
+.booking-modal-card { position: relative; width: min(100%,470px); padding: 38px; border: 1px solid #ffffffb8; border-radius: 22px; background: #ffffffb8; box-shadow: 0 25px 90px #363434b8; transform: translateY(12px) scale(.98); transition: transform .22s }
 .booking-modal.is-open .booking-modal-card { transform: translateY(0) scale(1) }
 .booking-modal-card .brand { margin-bottom: 32px }
 .booking-modal-card h2 { margin: 0 0 9px; color: #104c60; font: 800 28px "Manrope"; letter-spacing: -1px }
@@ -866,6 +869,15 @@ body { background: #f6fbfb }
 .modal-actions .btn { width: 100%; min-height: 49px; border-radius: 11px }
 .guest-link { padding: 13px; color: #147d78; text-align: center; font-size: 12px; font-weight: 800 }
 .guest-link span { margin-left: 6px }
+.auth-modal-card { max-height: min(90vh,760px); overflow-y: auto }
+.auth-modal-card > .brand { margin-bottom: 20px }
+.auth-modal-card > .eyebrow { display: block; margin-bottom: 7px }
+.auth-modal-card h2 { margin-bottom: 8px }
+.auth-modal-description { margin-bottom: 19px!important }
+.auth-modal-card .form-stack { gap: 12px; margin-top: 0 }
+.auth-modal-card .auth-foot { margin-top: 18px; text-align: center; font-size: 11px }
+.auth-modal-card .auth-modal-error { margin: 0 0 14px }
+.auth-modal-panel[hidden] { display: none }
 .modal-open { overflow: hidden }
 .event-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px }
 .event-card { display: flex; gap: 18px; padding: 22px; background: #fff; transition: transform .2s,box-shadow .2s }

@@ -10,6 +10,14 @@ function require_app_access() {
     if (!app_access()) { header('Location: landing.php'); exit; }
 }
 function app_name() { return $_SESSION['full_name'] ?? 'Guest player'; }
+function booking_price_for_period($startTime, $durationHours) {
+    $startHour = (int)substr($startTime, 0, 2);
+    $price = 0.0;
+    for ($hour = $startHour; $hour < $startHour + $durationHours; $hour++) {
+        $price += $hour >= 16 ? 25.00 : 18.00;
+    }
+    return $price;
+}
 function reservation_owner_sql() {
     return logged_in() ? 'r.user_id=?' : 'r.user_id IS NULL AND r.guest_email=?';
 }

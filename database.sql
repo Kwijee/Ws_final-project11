@@ -60,13 +60,16 @@ CREATE TABLE IF NOT EXISTS payments (
  payment_id INT AUTO_INCREMENT PRIMARY KEY,
  booking_id INT NOT NULL UNIQUE,
  amount DECIMAL(8,2) NOT NULL,
- method ENUM('card','wallet','cash') NOT NULL,
+ method ENUM('online','cash') NOT NULL,
  status ENUM('pending','paid','failed','refunded') NOT NULL DEFAULT 'pending',
  paid_at TIMESTAMP NULL DEFAULT NULL,
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
  CONSTRAINT fk_payment_booking FOREIGN KEY(booking_id) REFERENCES bookings(booking_id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+ALTER TABLE payments MODIFY method ENUM('card','wallet','cash','online') NOT NULL;
+UPDATE payments SET method='online' WHERE method IN ('card','wallet');
+ALTER TABLE payments MODIFY method ENUM('online','cash') NOT NULL;
 CREATE TABLE IF NOT EXISTS payment_status_history (
  history_id INT AUTO_INCREMENT PRIMARY KEY,
  payment_id INT NOT NULL,
