@@ -1,5 +1,5 @@
 <?php
-require_once 'includes/bootstrap.php'; require_app_access(); $pageTitle='Open play'; $error='';
+require_once 'includes/bootstrap.php'; $pageTitle='Open play'; $error='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
  verify_csrf(); $sessionId=(int)($_POST['session_id']??0);
  $name=logged_in()?$_SESSION['full_name']:trim($_POST['player_name']??$_SESSION['guest_name']??'');
@@ -30,5 +30,6 @@ $sessions=$pdo->query("SELECT s.*,c.court_name,(SELECT COUNT(*) FROM open_play_j
 require 'includes/header.php'; ?>
 <div class="app-layout"><section class="app-main"><div class="page-top"><div><span class="eyebrow">MEET YOUR NEXT MATCH</span><h1>Open <em>play.</em></h1><p class="muted">Drop in, meet local players, and get more games on your calendar.</p></div></div>
 <?php if($error): ?><div class="alert error"><?= e($error) ?></div><?php endif; ?>
+<div class="event-switch"><a href="tournaments.php">Events &amp; tournaments</a><a class="active" href="open_play.php">Community open play</a></div>
 <div class="event-grid"><?php foreach($sessions as $session): $spots=max(0,(int)$session['capacity']-(int)$session['joined']); ?><article class="event-card"><div class="event-date"><strong><?= e(date('d',strtotime($session['session_date']))) ?></strong><span><?= e(date('M',strtotime($session['session_date']))) ?></span></div><div class="event-main"><span class="eyebrow">OPEN PLAY SESSION</span><h2><?= e($session['title']) ?></h2><p><?= e(date('l, F j',strtotime($session['session_date']))) ?> · <?= e(date('g:i A',strtotime($session['start_time']))) ?>–<?= e(date('g:i A',strtotime($session['end_time']))) ?></p><p><?= e($session['venue']) ?> · <?= e($session['court_name']) ?></p><div class="event-meta"><strong>$<?= e(number_format((float)$session['price'],2)) ?> <small>per player</small></strong><span class="spots-indicator"><?= $spots ?> player spots left</span></div><?php if($spots>0): ?><form method="post" class="event-join-form"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="session_id" value="<?= (int)$session['session_id'] ?>"><?php if(!logged_in()): ?><div class="guest-inline-fields"><input name="player_name" maxlength="100" placeholder="Your name" value="<?= e($_SESSION['guest_name']??'') ?>" required><input type="email" name="player_email" placeholder="Email address" value="<?= e($_SESSION['guest_email']??'') ?>" required></div><?php endif; ?><button class="btn btn-lime">Join session ↗</button></form><?php else: ?><span class="status cancelled">Session full</span><?php endif; ?></div></article><?php endforeach; ?><?php if(!$sessions): ?><div class="empty-card"><h2>No sessions scheduled yet</h2><p>Check back soon for upcoming open play.</p></div><?php endif; ?></div></section></div>
-<?php require 'includes/app_nav.php'; require 'includes/footer.php'; ?>
+<?php if(app_access()) require 'includes/app_nav.php'; require 'includes/footer.php'; ?>

@@ -1,5 +1,9 @@
 <?php
 require_once 'includes/bootstrap.php';
+if (!logged_in() && !admin_logged_in()) {
+ $_SESSION['guest_mode']=true;
+ $_SESSION['full_name']=$_SESSION['guest_name']??'Guest player';
+}
 require_app_access();
 $pageTitle='Book a court';
 $error='';
@@ -93,7 +97,7 @@ foreach($hours as $hour){
 require 'includes/header.php';
 ?>
 <div class="app-layout"><section class="app-main booking-main">
- <div class="booking-heading"><div><span class="eyebrow">MAKE ROOM FOR A GOOD GAME</span><h1>Book your <em>court.</em></h1><p class="muted">Choose any future date and book consecutive hourly slots from 8:00 AM through midnight.</p></div></div>
+ <div class="booking-heading"><div><span class="eyebrow">MAKE ROOM FOR A GOOD GAME</span><h1>Book a <em>court.</em></h1><p class="muted">Choose a court, check availability, and reserve consecutive hourly slots.</p></div></div>
  <?php if($error): ?><div class="alert error"><?= e($error) ?></div><?php endif; ?>
  <form method="post" class="court-booking-form" id="booking-form">
   <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">

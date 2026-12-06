@@ -14,10 +14,11 @@ PHP + MySQL (PDO) pickleball court reservations for XAMPP.
 1. Register an account using an `@admin.com` email address.
 2. In phpMyAdmin, select the `paddleplay` database and explicitly authorize that account:
    `UPDATE users SET role='admin' WHERE email='name@admin.com';`
-3. Use the separate Admin link on the landing page, then sign in at `admin_login.php`. Email domain alone never grants admin access; the database role is required.
+3. Use the Staff login link in the landing-page footer, then sign in at `admin_login.php`. Email domain alone never grants admin access; the database role is required.
 
 ## Included
-- Responsive landing page with an automatically displayed booking access modal; refreshing app pages returns to the landing page
+- Responsive home page with on-demand booking access, plus public Programs, Events, and About pages
+- Shared navigation across the home, booking, programs, events, and about pages
 - Sign in, account creation, and guest booking
 - Five separately selectable courts, any future booking date, consecutive hourly bookings from 8:00 AM–midnight, and peak/off-peak pricing
 - Database-backed dashboard, booking history, rescheduling, cancellation, and guest ownership
