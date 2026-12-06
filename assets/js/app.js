@@ -46,11 +46,9 @@ if (bookingModal) {
       bookingModal.querySelector('.modal-close').focus();
     });
   });
-  if (document.body.classList.contains('app-page')) {
-    window.setTimeout(() => {
-      if (!authModal?.classList.contains('is-open')) openModal();
-    }, 250);
-  }
+  window.setTimeout(() => {
+    if (!authModal?.classList.contains('is-open')) openModal();
+  }, 250);
   bookingModal.querySelectorAll('[data-close-booking]').forEach(button => button.addEventListener('click', closeModal));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && bookingModal.classList.contains('is-open')) closeModal();

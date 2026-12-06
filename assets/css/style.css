@@ -725,17 +725,17 @@ td { font-size: 11px; color: #596b7d; padding: 15px 17px; border-top: 1px solid 
 }
 
 :root {
-  --navy: #0b4933;
-  --navy-deep: #062e22;
-  --navy-mid: #146444;
-  --lime: #b7eb42;
-  --lime-dark: #8dbb2c;
-  --paper: #f5f4e9;
+  --navy: #104c60;
+  --navy-deep: #073345;
+  --navy-mid: #17657a;
+  --lime: #70dfcf;
+  --lime-dark: #36bba9;
+  --paper: #f1f8f8;
 }
-body { background: #f5f4e9 }
+body { background: #f6fbfb }
 .btn { border-radius: 12px }
-.btn-lime { color: #17310d; background: linear-gradient(135deg,#c8f05a,#a4d932) }
-.btn-dark { background: #0b4933 }
+.btn-lime { color: #073c46; background: linear-gradient(135deg,#83ead8,#54cdbd) }
+.btn-dark { background: #104c60 }
 .hero { background: linear-gradient(100deg,rgba(4,38,53,.93),rgba(7,53,70,.73)),url('../img/court-hero.jpg') center/cover }
 .hero::after { border-color: #b6fff022; box-shadow: 0 0 0 40px #b6fff011,0 0 0 90px #b6fff00a }
 .hero-visual { background: linear-gradient(145deg,#145b68bb,#062a3dbb),url('../img/court-hero.jpg') center/cover }
@@ -978,6 +978,773 @@ body { background: #f5f4e9 }
 .admin-topbar nav { display: flex; align-items: center; gap: 5px; min-width: 0; overflow-x: auto; margin: 0 auto }
 .admin-topbar nav a { flex: 0 0 auto; padding: 10px 12px; border-radius: 9px; color: #647d83; font-size: 10px; font-weight: 800; transition: .18s }
 .admin-topbar nav a:hover, .admin-topbar nav a.active { color: #087b78; background: #e8f8f5 }
+
+.public-page {
+  --navy: #082f5b;
+  --lime: #b4ef45;
+  background: #fff;
+}
+.public-page .topbar {
+  min-height: 72px;
+  background: #061f3c;
+  border: 0;
+  color: #fff;
+}
+.public-page .brand,
+.public-page .brand > span:not(.brand-mark) { color: #fff }
+.public-page .brand > strong { color: var(--lime) }
+.public-page .brand-mark { border-color: #b4ef45; color: #082f5b }
+.public-page .topbar nav { color: #fff }
+.public-page .topbar nav a { transition: color .18s ease }
+.public-page .topbar nav a:hover { color: var(--lime) }
+.public-page .nav-login {
+  padding: 10px 17px;
+  border: 1px solid #ffffff85;
+  border-radius: 6px;
+  color: #fff;
+}
+.public-page .top-actions .btn-lime,
+.public-page .hero .btn-lime,
+.public-page .cta-band .btn-lime {
+  color: #102b19;
+  background: var(--lime);
+}
+.public-page .hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(360px, 42vw, 540px);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  padding: 50px clamp(24px, 6vw, 88px) 78px;
+  background: linear-gradient(110deg, #061f3c, #082f5b);
+}
+.public-page .hero::after {
+  z-index: 4;
+  top: auto;
+  right: -5%;
+  bottom: -34px;
+  left: -5%;
+  width: auto;
+  height: 66px;
+  border: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: var(--lime);
+  box-shadow: none;
+  transform: rotate(-2deg);
+}
+.public-page .hero-copy {
+  max-width: 520px;
+  animation: hero-rise .8s cubic-bezier(.2,.8,.2,1) both;
+}
+.public-page .hero h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(52px, 7.3vw, 92px);
+  letter-spacing: -5px;
+}
+.public-page .hero h1 em,
+.public-page .section h2 em { color: var(--lime) }
+.public-page .hero h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font: 800 clamp(22px, 3.2vw, 34px)/1.2 "Manrope", sans-serif;
+  letter-spacing: -.8px;
+}
+.public-page .hero-copy > p {
+  max-width: 355px;
+  margin: 0;
+  color: #e0e9f1;
+  font-size: clamp(14px, 1.6vw, 18px);
+  line-height: 1.55;
+}
+.public-page .hero-actions { margin-top: 24px }
+.public-page .hero .btn {
+  min-height: 46px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.public-page .hero-visual {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 42%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: url('../img/court-01.jpg') 55% center / cover;
+  box-shadow: none;
+}
+.public-page .hero-visual::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  left: 0;
+  top: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, #061f3c 0%, #061f3cb8 20%, #061f3c26 68%, #061f3c22);
+  box-shadow: none;
+}
+.public-page .visual-glow { background: #b4ef4520 }
+.public-page .visual-paddle {
+  right: 19%;
+  top: 13%;
+  border-color: var(--lime);
+}
+.public-page .visual-ball { width: 94px; height: 94px }
+.public-page .hero .hero-stamp { display: none }
+.public-page .feature-strip {
+  position: relative;
+  z-index: 5;
+  gap: clamp(28px, 8vw, 110px);
+  padding: 22px 24px;
+  background: #082f5b;
+}
+.public-page .feature-strip strong { color: var(--lime) }
+.public-page .section h2 { color: #082f5b }
+.public-page .cta-band {
+  background: linear-gradient(110deg, #082f5b, #104b72);
+  border-radius: 8px;
+}
+.public-page .footer { background: #fff }
+.public-page .footer .brand { color: #082f5b }
+.public-page .footer .brand > span:not(.brand-mark) { color: #082f5b }
+.public-page .footer .brand-mark { border-color: #0c3d68 }
+.public-page .footer .staff-login { color: #617083 }
+.public-page .footer .staff-login:hover { color: #0c3d68 }
+
+@media (max-width: 900px) {
+  .public-page .hero {
+    min-height: clamp(350px, 42vw, 460px);
+    grid-template-columns: 1fr;
+    padding-top: 42px;
+    padding-bottom: 66px;
+  }
+  .public-page .hero-copy { max-width: 47% }
+  .public-page .hero-copy > p { max-width: 290px }
+  .public-page .hero-visual { left: 48% }
+}
+@media (max-width: 640px) {
+  .public-page .topbar { height: 64px; min-height: 64px; padding: 0 18px }
+  .public-page .topbar nav { display: none }
+  .public-page .top-actions { gap: 8px }
+  .public-page .nav-login { padding: 8px 11px }
+  .public-page .hero {
+    min-height: 470px;
+    padding: 56px 22px 78px;
+  }
+  .public-page .hero h1 { font-size: 51px; letter-spacing: -3px }
+  .public-page .hero-copy { max-width: 100% }
+  .public-page .hero-copy > p { max-width: 260px }
+  .public-page .hero-visual { left: 42%; opacity: .55 }
+  .public-page .visual-paddle { width: 95px; height: 135px; right: -4%; top: 16% }
+  .public-page .visual-ball { display: none }
+  .public-page .feature-strip { gap: 14px; justify-content: space-around; padding: 18px 10px }
+  .public-page .feature-strip div { gap: 7px; font-size: 9px }
+  .public-page .footer { gap: 12px }
+}
+
+:root {
+  --navy: #0b4934;
+  --navy-deep: #063322;
+  --navy-mid: #176345;
+  --lime: #c4e84c;
+  --lime-dark: #91b92a;
+  --ink: #20372d;
+  --muted: #78847b;
+  --line: #e4e6d9;
+  --paper: #f7f5eb;
+}
+body { background: var(--paper); color: var(--ink) }
+.btn { border-radius: 8px }
+.btn-lime { color: #fff; background: linear-gradient(135deg, #0d6948, #075438) }
+.btn-dark { background: #0b4934 }
+.topbar {
+  height: 72px;
+  padding: 0 clamp(18px, 4vw, 58px);
+  background: #f8f7ef;
+  border-bottom: 1px solid #e8e8dc;
+  color: #173a2b;
+}
+.topbar nav { align-items: center; gap: clamp(10px, 2vw, 26px); color: #335446 }
+.topbar nav a { white-space: nowrap; padding: 8px 11px; border-radius: 20px; font-size: 11px }
+.topbar nav a.active { color: #173a2b; background: #c9e74e }
+.brand, .brand > span:not(.brand-mark) { color: #164b32 }
+.brand > strong { color: #8ebd24 }
+.brand-mark { color: #fff; background: #0d6948; border-color: #c4e84c }
+.top-actions { gap: 9px }
+.nav-login { color: #0b4934 }
+.top-avatar { background: #0d6948; color: #fff }
+.top-logout { color: #315746 }
+.staff-login { color: #587362 }
+
+.public-page, .app-page { background: #f7f5eb }
+.public-page .topbar, .app-page .topbar { background: #f8f7ef; color: #173a2b }
+.public-page .brand, .app-page .brand,
+.public-page .brand > span:not(.brand-mark), .app-page .brand > span:not(.brand-mark) { color: #164b32 }
+.public-page .brand > strong, .app-page .brand > strong { color: #8ebd24 }
+.public-page .brand-mark, .app-page .brand-mark { color: #fff; background: #0d6948; border-color: #c4e84c }
+.public-page .topbar nav, .app-page .topbar nav { display: flex; color: #335446 }
+.public-page .topbar nav a:hover, .app-page .topbar nav a:hover { color: #0b4934 }
+.public-page .topbar nav a.active, .app-page .topbar nav a.active { color: #173a2b; background: #c9e74e }
+.public-page .nav-login, .app-page .nav-login { color: #0b4934; border-color: #aab8a8 }
+.public-page .top-actions .btn-lime, .app-page .top-actions .btn-lime { color: #fff; background: #0d6948 }
+.public-page .hero {
+  min-height: clamp(385px, 43vw, 520px);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  padding: 48px clamp(26px, 6vw, 90px) 76px;
+  background: #f7f5eb;
+}
+.public-page .hero-copy { max-width: 430px }
+.public-page .hero-copy > .eyebrow { color: #365b47; font-size: 9px; letter-spacing: 2px }
+.public-page .hero h1 {
+  margin: 0 0 12px;
+  color: #113d2c;
+  font-size: clamp(40px, 5.2vw, 64px);
+  line-height: .96;
+  letter-spacing: -3px;
+}
+.public-page .hero h1 em {
+  display: block;
+  color: #78a91e;
+  font-size: .9em;
+}
+.public-page .hero h2 { color: #0b4934 }
+.public-page .hero-copy > p { max-width: 340px; color: #456154; line-height: 1.65 }
+.public-page .hero-actions { flex-wrap: wrap; gap: 10px }
+.public-page .hero .btn { min-height: 40px; padding: 10px 15px; border-radius: 22px; font-size: 10px }
+.public-page .hero .btn-lime { color: #fff; background: #0b583b }
+.btn-outline-light {
+  border: 1px solid #9aab9e;
+  color: #214b36;
+  background: #fffdf5;
+}
+.public-page .hero-visual {
+  inset: 0 0 0 43%;
+  background: url('../img/court-01.jpg') 56% center / cover;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+}
+.public-page .hero-visual::before {
+  background: linear-gradient(90deg, #f7f5eb 0%, #f7f5eb9c 17%, #0b49341c 57%, #06332228);
+}
+.public-page .visual-paddle { border-color: #c4e84c }
+.public-page .visual-ball { border-color: #efff9d }
+.public-page .hero::after {
+  bottom: -42px;
+  height: 70px;
+  background: #b7dc35;
+  transform: rotate(-1.3deg);
+}
+.public-page .feature-strip { display: none }
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 27px 0;
+  border-bottom: 1px solid #e5e5d8;
+}
+.home-features a {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  column-gap: 10px;
+  color: #203b2e;
+}
+.home-features a > span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #bbd76a;
+  border-radius: 9px;
+  color: #3d791e;
+  background: #f0f5d9;
+  font-size: 18px;
+}
+.home-features strong { font: 800 11px "Manrope"; color: #193e2d }
+.home-features small { margin-top: 3px; color: #748176; font-size: 9px; line-height: 1.45 }
+.home-event-section { width: min(1120px, calc(100% - 48px)); margin: 0 auto 44px }
+.home-event-card {
+  display: grid;
+  grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr);
+  overflow: hidden;
+  border: 1px solid #e6e5d7;
+  border-radius: 13px;
+  background: #fffdf5;
+  box-shadow: 0 8px 24px #283e2010;
+}
+.home-event-copy { align-self: center; padding: 22px 26px }
+.home-event-copy .eyebrow { margin-bottom: 8px }
+.home-event-copy h2 { margin: 0 0 6px; color: #173e2d; font: 800 18px "Manrope" }
+.home-event-copy p { margin: 0 0 15px; color: #728078; font-size: 10px }
+.home-event-card > img { width: 100%; height: 150px; object-fit: cover }
+.public-page .section h2 { color: #173e2d }
+.public-page .section h2 em { color: #83ac23 }
+.public-page .steps article { border-color: #e4e6d9; border-radius: 12px; background: #fffdf5 }
+.public-page .steps h3 { color: #173e2d }
+.public-page .step-icon { color: #23603e; background: #eef4d8 }
+.public-page .cta-band { background: #0b4934; border-radius: 12px }
+.public-page .cta-band h2 { color: #fff }
+.public-page .footer { background: #f7f5eb; border-color: #e6e5d7 }
+.public-page .footer .brand,
+.public-page .footer .brand > span:not(.brand-mark) { color: #164b32 }
+.public-page .footer .brand-mark { color: #fff; background: #0d6948; border-color: #c4e84c }
+
+.page-intro { padding-bottom: 30px }
+.page-intro .eyebrow { margin-bottom: 9px }
+.page-intro h1 { margin: 0 0 9px; color: #123f2c; font: 800 clamp(32px, 4vw, 46px)/1.08 "Manrope"; letter-spacing: -2px }
+.page-intro h1 em { color: #80a923; font-style: normal }
+.page-intro > p { max-width: 520px; margin: 0; color: #718078; font-size: 13px; line-height: 1.7 }
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 54px;
+}
+.program-card {
+  overflow: hidden;
+  border: 1px solid #e5e5d8;
+  border-radius: 13px;
+  background: #fffdf5;
+  box-shadow: 0 8px 22px #283e2010;
+}
+.program-card > img { display: block; width: 100%; height: 150px; object-fit: cover }
+.program-card-copy { padding: 18px }
+.program-card-copy .eyebrow { margin-bottom: 6px; font-size: 8px }
+.program-card-copy h2 { margin: 0 0 7px; color: #173e2d; font: 800 17px "Manrope" }
+.program-card-copy p { min-height: 42px; margin: 0 0 12px; color: #728078; font-size: 10px; line-height: 1.65 }
+.program-card .text-link, .about-values h2 { color: #174b31 }
+.programs-cta { margin-bottom: 48px }
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(25px, 5vw, 70px);
+  width: min(1120px, calc(100% - 48px));
+  margin: 34px auto 42px;
+  padding: 28px;
+  border: 1px solid #e4e5d8;
+  border-radius: 15px;
+  background: #fffdf5;
+}
+.about-intro h1 { margin: 7px 0 12px; color: #123f2c; font: 800 clamp(32px, 4vw, 48px)/1.05 "Manrope"; letter-spacing: -2px }
+.about-intro h1 em { color: #80a923; font-style: normal }
+.about-intro p { max-width: 370px; margin: 0 0 20px; color: #718078; font-size: 12px; line-height: 1.75 }
+.about-hero > img { width: 100%; min-height: 270px; max-height: 340px; object-fit: cover; border-radius: 10px }
+.about-hero .btn { border-radius: 22px }
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 24px;
+}
+.about-values article { padding: 21px; border: 1px solid #e5e5d8; border-radius: 12px; background: #fffdf5 }
+.about-values h2 { margin: 11px 0 7px; font: 800 16px "Manrope" }
+.about-values p { margin: 0; color: #728078; font-size: 10px; line-height: 1.7 }
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 50px;
+  padding: 17px 20px;
+  border-radius: 12px;
+  background: #edf3d9;
+}
+.about-stats div { display: grid; justify-items: center; gap: 4px }
+.about-stats strong { color: #184a30; font: 800 22px "Manrope" }
+.about-stats span { color: #69786d; font-size: 9px; font-weight: 700 }
+
+.app-page { background: #f7f5eb }
+.app-page .topbar { height: 72px; border-color: #e8e8dc }
+.app-page .topbar nav { display: flex }
+.app-page .top-avatar { background: #0d6948; color: #fff }
+.app-page .btn-dashboard { color: #255036; background: #eaf1d5 }
+.app-page .top-logout { width: auto; min-width: 0; height: auto; padding: 6px; color: #315746; white-space: nowrap }
+.app-page .app-layout { min-height: calc(100vh - 72px); padding-bottom: 0; background: transparent }
+.app-page .app-main { background: transparent }
+.app-page .page-top h1, .app-page .app-main > h1, .app-page .booking-heading h1 { color: #123f2c }
+.app-page .page-top h1 em, .app-page .app-main > h1 em, .app-page .booking-heading h1 em { color: #80a923 }
+.app-page .eyebrow { color: #527b46 }
+.app-page .stat-card, .app-page .court-card, .app-page .table-card, .app-page .schedule-card,
+.app-page .payment-section, .app-page .event-card, .app-page .tournament-card,
+.app-page .profile-card, .app-page .booking-panel {
+  border-color: #e4e5d8;
+  border-radius: 13px;
+  background-color: #fffdf5;
+  box-shadow: 0 8px 24px #283e2010;
+}
+.app-page .stat-card > strong, .app-page .court-info h3, .app-page .content-heading h2,
+.app-page .table-title h2, .app-page .booking-form-title h2, .app-page .booking-preview-title h2 { color: #17442e }
+.app-page .stat-dark { border: 0; background: linear-gradient(140deg, #0b4934, #176345) }
+.app-page .stat-dark > strong { color: #c4e84c }
+.app-page .court-card:hover, .app-page .event-card:hover, .app-page .tournament-card:hover { box-shadow: 0 16px 38px #1e46221c }
+.app-page .recent-panel { border-color: #e4e5d8; background: #fffdf5; box-shadow: 0 8px 24px #283e2010 }
+.app-page .recent-booking strong { color: #17442e }
+.app-page .recent-icon { color: #347242; background: #edf3d9 }
+.app-page .next-booking { border-color: #dce5c5; background: linear-gradient(105deg, #f1f5df, #fffdf5 70%) }
+.app-page .booking-form-title { border-color: #e7e7dc }
+.app-page .booking-form-title > span { color: #346b35; background: #edf3d9 }
+.app-page .booking-field { color: #355342 }
+.app-page .booking-field select, .app-page .booking-field input,
+.app-page .form-stack input, .app-page .form-stack select { border-color: #dfe4d6; border-radius: 8px; background: #fffefa }
+.app-page .court-booking-form { grid-template-columns: minmax(0, 1.1fr) minmax(310px, .9fr); align-items: start }
+.app-page .time-slot { border-color: #e3e5d8; color: #21452f; background: #f8f7ef }
+.app-page .time-slot.available:hover, .app-page .time-slot.selected { border-color: #83a92f; background: #edf3d9; box-shadow: 0 0 0 2px #a5ca3720 }
+.app-page .time-slot.selected { color: #184a30 }
+.app-page .payment-review { border-color: #e3e5d8; background: #f5f4e9 }
+.app-page .payment-review strong { color: #21452f }
+.app-page .payment-status { border-color: #8fb632; background: #edf3d9 }
+.app-page .payment-status strong { color: #28603a }
+.app-page .event-date { color: #28603a; background: #edf3d9 }
+.app-page .event-main h2 { color: #17442e }
+.app-page .tournament-art { background: linear-gradient(115deg, #0b4934, #418341) }
+.app-page .admin-topbar { border-color: #e4e5d8; background: #f8f7ef }
+.app-page .admin-topbar nav a:hover, .app-page .admin-topbar nav a.active { color: #17442e; background: #eaf1d5 }
+.app-page .ios-dock { display: none }
+.app-page .footer { display: none }
+
+.auth-page { background: #f7f5eb }
+.auth-page .auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr);
+  gap: clamp(28px, 7vw, 100px);
+  min-height: 100vh;
+  padding: 30px clamp(24px, 6vw, 84px);
+  background: #f7f5eb;
+}
+.auth-page .auth-shell::before {
+  position: absolute;
+  inset: 24px auto 24px 24px;
+  width: calc(55% - 38px);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #0b4934aa, #0b49343b), url('../img/court-01.jpg') center / cover;
+}
+.auth-page .auth-card {
+  grid-column: 2;
+  justify-self: center;
+  border-color: #e5e5d8;
+  border-radius: 14px;
+  background: #fffdf5;
+  box-shadow: 0 18px 48px #163c2017;
+}
+.auth-page .auth-card h1 { color: #123f2c }
+.auth-page .auth-card h1 em { color: #80a923 }
+.auth-page .auth-card .btn { background: #0b583b; color: #fff }
+.auth-page .auth-foot a, .auth-page .auth-options a { color: #31723b }
+.auth-page .input-icon { border-color: #dfe4d6; border-radius: 8px; color: #4a7950 }
+.auth-page .input-icon:focus-within { border-color: #89aa3c; box-shadow: 0 0 0 3px #a8c94b22 }
+.auth-page .auth-shell::before { z-index: 0 }
+.auth-page .auth-card { position: relative; z-index: 2 }
+.auth-promo { position: relative; z-index: 2; grid-column: 1; justify-self: center; width: min(100%, 450px); color: #fff }
+.auth-promo .brand, .auth-promo .brand > span:not(.brand-mark) { color: #fff }
+.auth-promo .brand > strong { color: #c4e84c }
+.auth-promo .eyebrow { display: block; margin: 28px 0 12px; color: #e5f3b4; font-size: 9px; letter-spacing: 2px }
+.auth-promo h2 { margin: 0 0 12px; font: 800 clamp(32px, 4vw, 48px)/1.05 "Manrope"; letter-spacing: -2px }
+.auth-promo p { max-width: 340px; margin: 0; color: #eef4e2; font-size: 13px; line-height: 1.7 }
+
+@media (max-width: 900px) {
+  .topbar, .app-page .topbar { height: auto; min-height: 68px; flex-wrap: wrap; gap: 5px 16px; padding: 9px 22px }
+  .topbar nav, .app-page .topbar nav { order: 3; flex-basis: 100%; justify-content: center; gap: 8px }
+  .public-page .hero { min-height: 400px; padding-top: 42px; padding-bottom: 66px }
+  .public-page .hero-copy { max-width: 46% }
+  .public-page .hero-visual { left: 46%; right: 0 }
+  .home-features { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .about-hero { gap: 24px; padding: 20px }
+  .app-page .court-booking-form { grid-template-columns: 1fr }
+  .auth-page .auth-shell { grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr); gap: 22px }
+  .auth-page .auth-shell::before { width: calc(45% - 30px) }
+}
+@media (max-width: 640px) {
+  .topbar, .app-page .topbar { padding: 9px 14px; gap: 6px 10px }
+  .topbar .brand { font-size: 17px }
+  .topbar nav, .public-page .topbar nav, .app-page .topbar nav { display: flex; justify-content: flex-start; overflow-x: auto; gap: 3px; padding-bottom: 2px }
+  .topbar nav a { padding: 7px 9px; font-size: 10px }
+  .top-actions { margin-left: auto }
+  .public-page .hero { min-height: 520px; grid-template-columns: 1fr; padding: 45px 22px 75px }
+  .public-page .hero-copy { max-width: 100% }
+  .public-page .hero h1 { font-size: 44px; letter-spacing: -2px }
+  .public-page .hero-visual { inset: 0 0 0 28%; opacity: .6 }
+  .public-page .visual-paddle { width: 95px; height: 135px; right: 0; top: 41% }
+  .public-page .visual-ball { width: 68px; height: 68px; left: 36%; top: 70% }
+  .home-features { width: calc(100% - 32px); gap: 14px 10px; padding: 20px 0 }
+  .home-features a { grid-template-columns: 32px 1fr; column-gap: 7px }
+  .home-features a > span { width: 29px; height: 29px }
+  .home-event-section, .program-grid, .about-values, .about-stats, .about-hero { width: calc(100% - 32px) }
+  .home-event-card { grid-template-columns: 1fr }
+  .home-event-card > img { height: 150px; grid-row: 1 }
+  .home-event-copy { padding: 17px }
+  .program-grid { grid-template-columns: 1fr; gap: 13px }
+  .program-card > img { height: 180px }
+  .program-card-copy p { min-height: 0 }
+  .about-hero { grid-template-columns: 1fr; padding: 17px }
+  .about-hero > img { min-height: 180px; grid-row: 1 }
+  .about-values { grid-template-columns: 1fr }
+  .about-stats { grid-template-columns: repeat(2, 1fr) }
+  .app-page .app-layout { padding-bottom: 0 }
+  .app-page .app-main { padding: 26px 16px }
+  .app-page .court-booking-form { grid-template-columns: 1fr }
+  .auth-page .auth-shell { display: grid; grid-template-columns: 1fr; padding: 22px 16px }
+  .auth-page .auth-shell::before { inset: 0; width: auto; border-radius: 0; opacity: .12 }
+  .auth-page .auth-card { grid-column: 1; width: min(100%, 440px); padding: 28px 22px }
+  .auth-promo { display: none }
+}
+
+.landing-home { background: var(--paper); color: var(--ink) }
+.landing-home .topbar {
+  height: 68px;
+  background: #061f3c;
+  border: 0;
+  color: #fff;
+}
+.landing-home .brand, .landing-home .brand > span:not(.brand-mark) { color: #fff }
+.landing-home .brand > strong { color: #b6ed35 }
+.landing-home .brand-mark {
+  position: relative;
+  width: 23px;
+  height: 29px;
+  margin-right: 11px;
+  border: 2px solid #c4ee45;
+  border-radius: 50% 50% 44% 44%;
+  background: #c4ee45;
+  color: transparent;
+  font-size: 0;
+  transform: rotate(32deg);
+}
+.landing-home .brand-mark::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  bottom: -9px;
+  width: 5px;
+  height: 12px;
+  border-radius: 4px;
+  background: #c4ee45;
+}
+.landing-home .topbar nav { gap: clamp(20px, 3.7vw, 36px); color: #fff }
+.landing-home .topbar nav a { color: #eef4fa; font-size: 13px }
+.landing-home .topbar nav a.active { color: #fff; background: transparent }
+.landing-home .topbar nav a:hover { color: #c4ee45 }
+.landing-home .nav-login { padding: 9px 15px; border: 1px solid #ffffff90; border-radius: 7px; color: #fff }
+.landing-home .top-actions .btn-lime { color: #14331f; background: #c4ee45; border-radius: 7px }
+.landing-home .btn-dashboard { color: #fff; background: #ffffff18; border: 1px solid #ffffff50 }
+.landing-home .top-avatar { color: #15371f; background: #c4ee45 }
+.landing-home .top-logout { width: auto; min-width: 0; height: auto; padding: 6px; color: #e7f2e7; white-space: nowrap }
+.landing-home .hero {
+  min-height: clamp(350px, calc(100vh - 68px), 580px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 42px clamp(26px, 5.8vw, 82px) 100px;
+  background: #061f3c;
+}
+.landing-home .hero-copy { max-width: 480px }
+.landing-home .hero h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(46px, 8.5vw, 94px);
+  font-style: italic;
+  line-height: .98;
+  letter-spacing: -4px;
+  white-space: nowrap;
+}
+.landing-home .hero h1 em { display: inline; color: #b6ed35 }
+.landing-home .hero h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font: 800 clamp(24px, 3.8vw, 36px)/1.2 "Manrope", sans-serif;
+  letter-spacing: -.8px;
+}
+.landing-home .hero-copy > p { max-width: 300px; color: #e2eaf2; font-size: 17px; line-height: 1.5 }
+.landing-home .hero-actions { margin-top: 21px }
+.landing-home .hero .btn-lime {
+  min-height: 40px;
+  padding: 11px 19px;
+  color: #102a1a;
+  background: #c4ee45;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.landing-home .hero-visual {
+  inset: 0 0 0 40%;
+  background: url('../img/paddleplay-paddle.png') center / cover no-repeat;
+  clip-path: none;
+}
+.landing-home .hero-visual::before {
+  background: linear-gradient(90deg, #061f3c 0%, #061f3cb3 14%, #061f3c1f 32%, transparent 55%);
+}
+.landing-home .hero-visual .visual-glow,
+.landing-home .hero-visual .visual-paddle,
+.landing-home .hero-visual .visual-ball { display: none }
+.landing-home .hero::after {
+  z-index: 4;
+  top: auto;
+  right: -2%;
+  bottom: -1px;
+  left: -2%;
+  width: 104%;
+  height: 112px;
+  border: 0;
+  border-radius: 0;
+  background: #b6ed35;
+  box-shadow: none;
+  clip-path: polygon(0 32%, 13% 44%, 27% 69%, 39% 88%, 51% 94%, 64% 78%, 79% 56%, 92% 32%, 100% 24%, 100% 100%, 0 100%);
+  transform: none;
+}
+.home-how { padding-top: 60px }
+.home-how .section-heading { max-width: 1120px; margin-right: auto; margin-left: auto }
+.home-how .steps { max-width: 1120px; margin: 0 auto }
+.home-how .steps article { border-color: #e5e5d8; border-radius: 10px; background: #fffdf5 }
+.home-how .steps h3 { color: #153e2c }
+.home-how .step-icon { color: #21613a; background: #edf3d9 }
+.home-how .text-link { color: #1d5a35 }
+
+.program-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 190px;
+  width: min(1120px, calc(100% - 48px));
+  margin: 22px auto 20px;
+  padding: 28px 34px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: linear-gradient(90deg, #063b2bf2 0%, #063b2bc9 53%, #063b2b55), url('../img/court-01.jpg') center 55% / cover;
+}
+.program-intro .eyebrow { color: #c4ee45 }
+.program-intro h1 { color: #fff }
+.program-intro h1 em { color: #b6ed35 }
+.program-intro > p { color: #e5ede5 }
+.program-card > img:nth-child(1) { object-position: center }
+.program-card:nth-child(2) > img { object-position: 35% center }
+.program-card:nth-child(3) > img { object-position: 75% center }
+
+.app-page .booking-main { width: min(100%, 1050px) }
+.app-page .booking-heading {
+  min-height: 118px;
+  align-items: center;
+  margin: 0 0 18px;
+  padding: 22px;
+  border-radius: 13px;
+  background: linear-gradient(90deg, #063b2bf2 0%, #063b2bc4 52%, #063b2b50), url('../img/court-01.jpg') center 55% / cover;
+}
+.app-page .booking-heading .eyebrow { color: #c4ee45 }
+.app-page .booking-heading h1 { color: #fff }
+.app-page .booking-heading h1 em { color: #b6ed35 }
+.app-page .booking-heading p { color: #e3eee5 }
+.app-page .schedule-card, .app-page .payment-section { gap: 16px; padding: 22px }
+.app-page .payment-review { border-radius: 10px }
+.app-page .payment-section .booking-submit { background: #0b583b; color: #fff }
+
+.event-tabs {
+  display: inline-flex;
+  gap: 5px;
+  margin: 0 0 17px;
+  padding: 4px;
+  border: 1px solid #e6e5d8;
+  border-radius: 24px;
+  background: #fffdf5;
+}
+.event-tabs a { padding: 9px 15px; border-radius: 20px; color: #405c4c; font-size: 10px; font-weight: 800 }
+.event-tabs a.active { color: #fff; background: #0b583b }
+.app-page .tournament-card .tournament-art {
+  min-height: 115px;
+  padding: 20px;
+  background: linear-gradient(90deg, #063b2be8, #063b2b55), url('../img/court-01.jpg') center 55% / cover;
+}
+.app-page .tournament-grid { grid-template-columns: minmax(0, 1fr) }
+.app-page .tournament-card .event-main { padding: 18px }
+.app-page .tournament-card .event-main > .status { margin-bottom: 5px }
+.app-page .tournament-card .event-join-form .btn { background: #0b583b; color: #fff }
+.app-page .profile-avatar { color: #285d38; background: #dcedaa }
+.app-page .profile-form .btn { color: #fff; background: #0b583b }
+.app-page .status.open { color: #28603a; background: #edf3d9 }
+
+.about-hero {
+  display: flex;
+  align-items: center;
+  min-height: 220px;
+  width: min(1120px, calc(100% - 48px));
+  margin: 22px auto 20px;
+  padding: 30px 38px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(90deg, #063b2bf2 0%, #063b2bcd 55%, #063b2b4a), url('../img/court-01.jpg') center 54% / cover;
+}
+.about-intro h1 { color: #fff }
+.about-intro h1 em { color: #b6ed35 }
+.about-intro p { color: #e4eee6 }
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 28px;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 22px;
+}
+.about-story > img { width: 100%; height: 290px; object-fit: cover; border-radius: 11px }
+.about-story-copy h2 { margin: 5px 0 10px; color: #153e2c; font: 800 24px "Manrope" }
+.about-story-copy > p { color: #718078; font-size: 11px; line-height: 1.7 }
+.about-points { display: grid; gap: 12px; margin-top: 17px }
+.about-points article { display: flex; align-items: flex-start; gap: 10px }
+.about-points article > span { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; border-radius: 9px; color: #3b742e; background: #edf3d9 }
+.about-points h3 { margin: 0 0 3px; color: #204832; font: 800 11px "Manrope" }
+.about-points p { margin: 0; color: #78847b; font-size: 9px; line-height: 1.5 }
+.about-stats { background: #edf3d9 }
+.about-stats strong { color: #174b31 }
+
+.auth-page .auth-shell::before { background: linear-gradient(145deg, #063b2bba, #063b2b48), url('../img/court-01.jpg') center / cover }
+.auth-promo .eyebrow { color: #dbefa1 }
+.auth-page .auth-card .btn { background: #0b583b; color: #fff }
+.auth-modal .booking-modal-backdrop { background: #f6f5ebad; backdrop-filter: blur(7px) }
+.auth-modal .auth-modal-card { border-color: #e5e4d8; background: #fffdf5; box-shadow: 0 25px 80px #173a242a }
+.auth-modal .auth-modal-card .brand,
+.auth-modal .auth-modal-card .brand > span:not(.brand-mark) { color: #164b32 }
+.auth-modal .auth-modal-card .brand > strong { color: #8ebd24 }
+.auth-modal .auth-modal-card .btn-lime { color: #fff; background: #0b583b }
+
+@media (max-width: 900px) {
+  .landing-home .hero { min-height: clamp(350px, calc(100vh - 68px), 580px); padding-top: 42px; padding-bottom: 96px }
+  .landing-home .hero-copy { max-width: 52% }
+  .landing-home .hero-visual { left: 40% }
+  .landing-home .hero::after { height: 102px }
+  .about-story { gap: 20px }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .landing-home .topbar { flex-wrap: nowrap; gap: 12px; padding: 0 22px }
+  .landing-home .topbar nav { order: 0; flex-basis: auto; gap: clamp(12px, 2.2vw, 22px) }
+  .landing-home .topbar nav a { padding: 8px 6px }
+  .landing-home .top-actions { gap: 8px }
+}
+@media (max-width: 640px) {
+  .landing-home .topbar { height: auto; min-height: 96px; padding: 8px 16px }
+  .landing-home .topbar nav { display: flex; order: 3; flex-basis: 100%; justify-content: center; gap: 22px }
+  .landing-home .topbar nav a { padding: 5px 7px; font-size: 11px }
+  .landing-home .top-actions { gap: 7px }
+  .landing-home .nav-login { padding: 7px 10px }
+  .landing-home .top-actions .btn-small { min-height: 34px; padding: 7px 10px; font-size: 10px }
+  .landing-home .hero { min-height: 510px; padding: 48px 22px 91px }
+  .landing-home .hero-copy { max-width: 100% }
+  .landing-home .hero h1 { font-size: clamp(42px, 12vw, 50px); letter-spacing: -2.5px }
+  .landing-home .hero h2 { font-size: 25px }
+  .landing-home .hero-copy > p { max-width: 270px; font-size: 15px }
+  .landing-home .hero-visual { inset: 14% 0 0 18% }
+  .landing-home .hero-visual::before { background: linear-gradient(90deg, #061f3ce8 0%, #061f3c9c 30%, #061f3c20 74%) }
+  .landing-home .hero::after { height: 96px }
+  .program-intro, .about-hero { width: calc(100% - 32px); padding: 23px 20px }
+  .program-intro { min-height: 180px }
+  .about-hero { min-height: 210px }
+  .about-story { grid-template-columns: 1fr; width: calc(100% - 32px) }
+  .about-story > img { height: 190px }
+  .about-stats { width: calc(100% - 32px) }
+  .event-tabs { max-width: 100%; overflow-x: auto }
+  .event-tabs a { white-space: nowrap; padding: 8px 11px }
+}
 .admin-user { display: flex; align-items: center; gap: 12px; color: #6a8186; font-size: 10px; white-space: nowrap }
 .admin-user a { color: #147f77; font-weight: 800 }
 .admin-main { width: min(100%,1480px); padding-top: 34px }
@@ -1028,384 +1795,4 @@ body { background: #f5f4e9 }
  .admin-court-grid { grid-template-columns: 1fr }
  .admin-user > span { display: none }
  .schedule-card, .payment-section { padding: 18px 14px }
-}
-
-.landing-page { --lime: #b4ef45; --lime-dark: #86b92d; min-height: 100vh; background: #f7fafc }
-.landing-page .landing-nav {
-  position: absolute;
-  z-index: 20;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 78px;
-  padding: 0 clamp(22px, 4.5vw, 68px);
-  border: 0;
-  background: transparent;
-  color: #fff;
-}
-.landing-nav .brand, .landing-nav .brand > span:not(.brand-mark), .landing-nav .brand > strong { color: #fff }
-.landing-nav .brand > strong { color: var(--lime) }
-.landing-nav .brand-mark { border-color: #d7f584; box-shadow: 0 0 0 1px #ffffff35 }
-.landing-nav nav { gap: clamp(18px, 3vw, 42px); color: #f1f5f8 }
-.landing-nav nav a { transition: color .18s ease }
-.landing-nav nav a:hover { color: var(--lime) }
-.landing-nav .top-actions { gap: 12px }
-.landing-nav .nav-login {
-  padding: 10px 17px;
-  border: 1px solid #ffffff85;
-  border-radius: 6px;
-  color: #fff;
-}
-.landing-nav .btn-lime { min-width: 88px; color: #142a0a; background: var(--lime) }
-.landing-hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: min(660px, 100svh);
-  min-height: max(580px, min(660px, 100vh));
-  padding: 112px clamp(24px, 6vw, 92px) 118px;
-  overflow: hidden;
-  color: #fff;
-  background: linear-gradient(90deg, #061f3c 0%, #061f3cf2 39%, #061f3caa 67%, #061f3c38 100%), url('../img/court-01.jpg') center 53% / cover;
-}
-.landing-hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(0deg, #061f3c55, transparent 38%), radial-gradient(ellipse at 86% 28%, #75a8bd30, transparent 36%);
-  content: "";
-}
-.landing-content { position: relative; z-index: 4; width: min(100%, 560px); margin-top: -70px; animation: hero-rise .7s ease both }
-.landing-content h1 {
-  margin: 0 0 3px;
-  color: #fff;
-  font: 800 clamp(52px, 7.3vw, 86px)/1.02 "Manrope", sans-serif;
-  letter-spacing: -5px;
-}
-.landing-content h1 em { color: var(--lime); font-style: normal }
-.landing-content h2 { margin: 0 0 12px; color: #fff; font: 800 clamp(24px, 3vw, 34px)/1.2 "Manrope", sans-serif; letter-spacing: -.8px }
-.landing-content > p { max-width: 390px; margin: 0; color: #e0e9f0; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.55 }
-.landing-cta { min-height: 46px; gap: 10px; margin-top: 25px; padding: 12px 19px; border-radius: 6px; color: #142a0a; font-size: 13px }
-.landing-cta span { font-size: 17px; transition: transform .18s ease }
-.landing-cta:hover span { transform: translateX(4px) }
-.landing-visual {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  right: 0;
-  width: min(61%, 850px);
-  height: 100%;
-  overflow: hidden;
-  pointer-events: none;
-}
-.landing-visual::before {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #061f3c 0%, #061f3c55 28%, transparent 62%), linear-gradient(0deg, #061f3c44, transparent 50%);
-  content: "";
-}
-.landing-paddle {
-  position: absolute;
-  top: 17%;
-  right: 14%;
-  width: clamp(116px, 16vw, 184px);
-  height: clamp(156px, 22vw, 242px);
-  border: 5px solid var(--lime);
-  border-radius: 48% 48% 43% 43%;
-  background: radial-gradient(circle, #c8d8e52b 0 3px, transparent 3.5px) 2px 2px / 18px 18px, linear-gradient(145deg, #263d55, #071c32 70%);
-  box-shadow: 8px 18px 38px #020c1db8, inset 0 0 0 2px #ffffff22;
-  transform: rotate(24deg);
-}
-.landing-paddle::after {
-  position: absolute;
-  top: 88%;
-  left: calc(50% - 13px);
-  width: 26px;
-  height: 112px;
-  border-radius: 0 0 10px 10px;
-  background: linear-gradient(90deg, #07192d, #29445c 45%, #06182c);
-  box-shadow: 3px 10px 12px #020c1d77;
-  content: "";
-}
-.landing-paddle i { position: absolute; inset: 9px; border: 1px solid #d8f5a544; border-radius: inherit }
-.landing-ball {
-  position: absolute;
-  top: 53%;
-  left: 15%;
-  width: clamp(64px, 9vw, 100px);
-  aspect-ratio: 1;
-  border: 1px solid #f4ff99;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 28%, #789d1733 0 4px, transparent 4.7px) 0 0 / 21px 21px, radial-gradient(circle at 65% 70%, #789d1733 0 4px, transparent 4.7px) 0 0 / 21px 21px, radial-gradient(circle at 35% 30%, #f6ffa0, #b5eb25 68%, #76ad16);
-  box-shadow: 0 18px 35px #020e1e80, inset -8px -10px 15px #6d9d1138, inset 7px 8px 16px #ffffff60;
-  animation: ball-drift 4s ease-in-out infinite;
-}
-.landing-swoosh {
-  position: absolute;
-  z-index: 3;
-  left: -5%;
-  bottom: -78px;
-  width: 112%;
-  height: 148px;
-  border-radius: 50% 50% 0 0 / 55% 60% 0 0;
-  background: var(--lime);
-  transform: rotate(-3deg);
-}
-.landing-highlights { padding: 55px clamp(22px, 7vw, 100px) 68px; background: #fff }
-.landing-section-heading { margin: 0 auto 30px; text-align: center }
-.landing-section-heading .eyebrow { margin-bottom: 8px }
-.landing-section-heading h2 { margin: 0; color: #102e4c; font: 800 clamp(25px, 3.5vw, 34px)/1.2 "Manrope", sans-serif }
-.landing-section-heading h2 em { color: #7fb82c; font-style: normal }
-.landing-section-heading > p { margin: 9px 0 0; color: #718195; font-size: 14px }
-.landing-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: min(100%, 1050px); margin: 0 auto }
-.landing-feature-grid article { padding: 23px; border: 1px solid #e6edf2; border-radius: 10px; background: #fff }
-.landing-feature-grid article > span { color: #83b936; font: 800 11px "Manrope"; letter-spacing: 1px }
-.landing-feature-grid h3 { margin: 13px 0 7px; color: #102e4c; font: 800 16px "Manrope" }
-.landing-feature-grid p { margin: 0; color: #718195; font-size: 12px; line-height: 1.65 }
-.landing-page .footer { gap: 14px; background: #fff }
-.landing-page .footer .brand, .landing-page .footer .brand > span:not(.brand-mark) { color: #104c60 }
-.landing-staff-link { color: #718195; font-size: 10px; font-weight: 700 }
-
-@media (max-width: 700px) {
-  .landing-page .landing-nav { height: 68px; padding: 0 17px }
-  .landing-nav .brand { font-size: 18px }
-  .landing-nav .brand-mark { width: 28px; height: 28px }
-  .landing-nav .top-actions { gap: 7px }
-  .landing-nav .nav-login { padding: 8px 11px }
-  .landing-nav .btn-small { min-height: 36px; padding: 8px 11px }
-  .landing-hero { min-height: 650px; align-items: flex-start; padding: 150px 24px 125px; background-position: 58% center }
-  .landing-content { width: min(100%, 420px); margin-top: 0 }
-  .landing-content h1 { font-size: clamp(48px, 12vw, 68px); letter-spacing: -3.2px }
-  .landing-content h2 { font-size: 24px }
-  .landing-content > p { max-width: 300px; font-size: 15px }
-  .landing-visual { top: 28%; width: 100%; height: 72%; opacity: .8 }
-  .landing-visual::before { background: linear-gradient(180deg, #061f3c 0%, #061f3c55 22%, transparent 54%), linear-gradient(90deg, #061f3c77, transparent 80%) }
-  .landing-paddle { top: 26%; right: 13%; width: 110px; height: 148px }
-  .landing-paddle::after { height: 83px }
-  .landing-ball { top: 57%; left: 18%; width: 62px }
-  .landing-swoosh { bottom: -93px; height: 125px }
-  .landing-highlights { padding: 42px 18px 54px }
-  .landing-feature-grid { grid-template-columns: 1fr; gap: 11px }
-  .landing-feature-grid article { padding: 17px }
-  .landing-page .footer { justify-content: center; text-align: center }
-  .landing-page .footer > span:nth-child(2) { display: none }
-}
-@media (prefers-reduced-motion: reduce) {
-  .landing-content, .landing-ball { animation: none }
-}
-
-.topbar { background: #faf9f0; border-color: #e8e8da }
-.topbar nav { color: #244535 }
-.topbar nav a { padding: 8px 11px; border-radius: 20px; transition: background .18s, color .18s }
-.topbar nav a.active, .topbar nav a:hover { color: #143b27; background: #d7ef74 }
-.app-page .topbar {
-  display: flex;
-  min-height: 72px;
-  height: auto;
-  padding: 8px clamp(18px, 4vw, 58px);
-  border-bottom: 1px solid #e5e7d8;
-  background: #faf9f0;
-  color: #153a2a;
-}
-.app-page .topbar nav { display: flex }
-.app-page .topbar .brand, .app-page .topbar .brand > span:not(.brand-mark) { color: #0c4932 }
-.app-page .topbar .brand > strong { color: #79a927 }
-.app-page .topbar .brand-mark { border-color: #194d36 }
-.app-page .topbar nav a { color: #45604d }
-.app-page .topbar nav a.active, .app-page .topbar nav a:hover { color: #153a2a; background: #d7ef74 }
-.app-page .top-actions { gap: 10px }
-.app-page .welcome, .header-dashboard { color: #355544; font-size: 11px; font-weight: 700 }
-.header-dashboard { padding: 9px 12px; border-radius: 20px; background: #edf2df }
-.header-logout { color: #5a705e; font-size: 10px; font-weight: 700 }
-.top-avatar { color: #fff; background: #0b4933 }
-.app-page .ios-dock { display: none }
-.app-page, .app-page .app-layout { background: #f5f4e9 }
-.app-page .app-main { background: transparent }
-.app-page .page-top h1, .app-page .app-main > h1, .app-page .booking-heading h1 { color: #173c2a }
-.app-page .page-top h1 em, .app-page .app-main > h1 em, .app-page .booking-heading h1 em { color: #84b827 }
-.app-page .eyebrow { color: #5a8b38 }
-.app-page .stat-card, .app-page .court-card, .app-page .table-card, .app-page .booking-form-card,
-.app-page .booking-preview, .app-page .event-card, .app-page .tournament-card, .app-page .profile-card {
-  border-color: #e7e6d8;
-  background-color: #fffef8;
-  box-shadow: 0 8px 24px #1538210d;
-}
-.app-page .stat-dark { background: linear-gradient(135deg,#0b4933,#176044); border: 0 }
-.app-page .stat-dark > strong { color: #c4ed5e }
-.app-page .court-info h3, .app-page .content-heading h2, .app-page .table-title h2,
-.app-page .event-main h2, .app-page .booking-form-title h2, .app-page .booking-preview-title h2 { color: #17422d }
-.app-page .booking-form-title > span { color: #315d28; background: #edf4d9 }
-.app-page .booking-field select, .app-page .booking-field input { border-color: #e2e4d5 }
-.app-page .time-slot { border-color: #dfe7d2; color: #214832; background: #fbfcf5 }
-.app-page .time-slot.available:hover, .app-page .time-slot.selected { border-color: #97c72e; background: #edf7d3 }
-.app-page .time-slot.selected { color: #214832 }
-.app-page .legend-selected { background: #a4d639 }
-.app-page .payment-status { border-color: #7bac29; background: #f1f7df }
-.app-page .payment-status strong, .app-page .payment-review > div:last-child strong { color: #477a20 }
-.app-page .booking-submit { color: #17310d; background: linear-gradient(135deg,#c8f05a,#a4d932) }
-.app-page .event-date { color: #315d28; background: #edf4d9 }
-.app-page .event-meta { color: #4a7629 }
-.app-page .event-card, .app-page .tournament-card { transition: transform .2s, box-shadow .2s }
-.app-page .event-card:hover, .app-page .tournament-card:hover { box-shadow: 0 15px 34px #15382116 }
-.app-page .tournament-art { background: linear-gradient(115deg,#073b2cdd,#17604499),url('../img/court-01.jpg') center/cover }
-.app-page .recent-panel { border-color: #e7e6d8; background: #fffef8 }
-.app-page .recent-booking strong { color: #17422d }
-.app-page .court-availability { color: #4d7927 }
-.landing-page .landing-nav { background: transparent; color: #fff }
-.landing-page .landing-hero {
-  background: linear-gradient(90deg,#062e22 0%,#062e22ee 37%,#062e22a8 66%,#062e2240 100%),url('../img/court-01.jpg') center 53%/cover;
-}
-.landing-page .landing-hero::before { background: linear-gradient(0deg,#062e2277,transparent 38%),radial-gradient(ellipse at 86% 28%,#b5e9562a,transparent 36%) }
-.landing-page .landing-visual::before { background: linear-gradient(90deg,#062e22 0%,#062e2255 28%,transparent 62%),linear-gradient(0deg,#062e2255,transparent 50%) }
-.landing-page .landing-paddle { border-color: #b7eb42 }
-.landing-page .landing-paddle::after { background: linear-gradient(90deg,#06251b,#315342 45%,#061c14) }
-.landing-page .landing-swoosh { background: #b7eb42 }
-.landing-page .landing-section-heading h2 em { color: #79a927 }
-.landing-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 17px }
-.landing-secondary { color: #f6f7ed; font-size: 12px; font-weight: 800 }
-.landing-secondary span { margin-left: 5px; color: #c7ef53 }
-.landing-feature-grid article { border-color: #e8e8d9; background: #fffef8 }
-.landing-feature-grid article > span { color: #79a927 }
-.landing-feature-grid h3 { color: #17422d }
-.landing-feature-grid article > a { display: inline-flex; gap: 7px; margin-top: 15px; color: #37742d; font-size: 10px; font-weight: 800 }
-.landing-feature-grid article > a b { color: #79a927 }
-.upcoming-event-strip { display: flex; align-items: center; gap: 15px; width: min(100%, 1050px); margin: 22px auto 0; padding: 12px; border: 1px solid #e7e6d8; border-radius: 12px; color: #173c2a; background: #fffef8; box-shadow: 0 8px 24px #1538210d }
-.upcoming-event-strip img { width: 130px; height: 74px; border-radius: 8px; object-fit: cover }
-.upcoming-event-strip > span { display: grid; gap: 4px; flex: 1 }
-.upcoming-event-strip small { color: #738171; font-size: 9px }
-.upcoming-event-strip small:first-child { color: #6c982a; font-weight: 800; letter-spacing: 1px }
-.upcoming-event-strip strong { color: #17422d; font: 800 14px "Manrope" }
-.upcoming-event-strip > b { color: #477a20; font-size: 10px; white-space: nowrap }
-
-.site-page { width: min(100%, 1240px); margin: 0 auto; padding: 28px clamp(18px, 4vw, 48px) 60px }
-.site-page-hero { position: relative; isolation: isolate; overflow: hidden; margin-bottom: 26px; padding: clamp(28px, 5vw, 54px); border-radius: 18px; color: #fff; background: linear-gradient(90deg,#063624f2,#0c4e36d9 55%,#0c4e3659),url('../img/court-01.jpg') center 47%/cover }
-.site-page-hero::after { position: absolute; z-index: -1; right: -40px; bottom: -180px; width: 360px; height: 280px; border: 28px solid #b7eb4255; border-radius: 50%; content: "" }
-.site-page-hero .eyebrow { margin-bottom: 12px; color: #d3ef83 }
-.site-page-hero h1 { max-width: 700px; margin: 0; color: #fff; font: 800 clamp(34px, 5vw, 54px)/1.08 "Manrope"; letter-spacing: -2px }
-.site-page-hero h1 em { color: #b7eb42; font-style: normal }
-.site-page-hero p { max-width: 540px; margin: 12px 0 0; color: #e5eee4; font-size: 13px; line-height: 1.7 }
-.program-card-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px }
-.program-card { overflow: hidden; border: 1px solid #e7e6d8; border-radius: 15px; background: #fffef8; box-shadow: 0 8px 24px #1538210d; transition: transform .2s,box-shadow .2s }
-.program-card:hover { transform: translateY(-4px); box-shadow: 0 15px 34px #15382116 }
-.program-card-image { position: relative; height: 180px; overflow: hidden; background: #d8e6d1 }
-.program-card-image::after { position: absolute; inset: 45% 0 0; background: linear-gradient(0deg,#062e2266,transparent); content: "" }
-.program-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s }
-.program-card:hover .program-card-image img { transform: scale(1.05) }
-.program-image-skills img { object-position: 70% center }
-.program-image-clinic img { object-position: 28% center }
-.program-card-image > span { position: absolute; z-index: 1; right: 13px; bottom: 11px; color: #fff; font: 800 12px "Manrope" }
-.program-card-content { padding: 19px }
-.program-label { color: #6e992c; font-size: 8px; font-weight: 800; letter-spacing: 1.3px }
-.program-card h2 { margin: 8px 0; color: #173c2a; font: 800 18px "Manrope" }
-.program-card p { min-height: 58px; margin: 0; color: #748176; font-size: 11px; line-height: 1.7 }
-.program-card .text-link { display: inline-flex; margin-top: 15px; color: #39742b }
-.program-card .text-link span { color: #78a926 }
-.site-callout { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 25px; padding: 22px 26px; border-radius: 15px; color: #fff; background: linear-gradient(110deg,#083b2b,#155d3d) }
-.site-callout .eyebrow { margin-bottom: 5px; color: #c5e87a }
-.site-callout h2 { margin: 0; color: #fff; font: 800 21px "Manrope" }
-.site-callout .btn { flex: 0 0 auto }
-.about-story { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: clamp(22px,4vw,48px); align-items: center }
-.about-photo { position: relative; min-height: 330px; overflow: hidden; border-radius: 16px; background: #dce8d9 }
-.about-photo img { width: 100%; height: 100%; min-height: 330px; object-fit: cover }
-.about-photo > span { position: absolute; left: 15px; bottom: 15px; padding: 8px 11px; border: 1px solid #ffffff50; border-radius: 8px; color: #fff; background: #073b2baa; font-size: 8px; font-weight: 800; letter-spacing: 1px }
-.about-copy > .eyebrow { margin-bottom: 9px; color: #6f992d }
-.about-copy h2 { margin: 0; color: #173c2a; font: 800 clamp(23px,3vw,32px)/1.2 "Manrope" }
-.about-copy > p { color: #718074; font-size: 12px; line-height: 1.8 }
-.about-values { display: grid; gap: 12px; margin-top: 21px }
-.about-values article { display: flex; align-items: flex-start; gap: 12px }
-.about-values article > span { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 11px; color: #538324; background: #edf5d9; font-size: 15px }
-.about-values h3 { margin: 1px 0 4px; color: #244831; font: 800 12px "Manrope" }
-.about-values p { margin: 0; color: #758176; font-size: 10px; line-height: 1.6 }
-.about-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 25px; padding: 20px; border-radius: 14px; background: #eef4d8 }
-.about-stats div { display: grid; justify-items: center; gap: 4px; text-align: center }
-.about-stats strong { color: #315d24; font: 800 23px "Manrope" }
-.about-stats span { color: #61744a; font-size: 8px; font-weight: 800; letter-spacing: .8px }
-.event-switch { display: flex; gap: 7px; margin: -7px 0 20px; padding: 5px; border: 1px solid #e5e6d7; border-radius: 30px; background: #fffef8; width: fit-content }
-.event-switch a { padding: 9px 15px; border-radius: 22px; color: #627362; font-size: 10px; font-weight: 800 }
-.event-switch a.active, .event-switch a:hover { color: #fff; background: #0b4933 }
-.event-grid { grid-template-columns: 1fr }
-.event-card { align-items: center; border-radius: 14px }
-.app-page .booking-main { padding-top: 25px }
-.booking-main .booking-heading { position: relative; isolation: isolate; overflow: hidden; display: block; margin: 0 0 21px; padding: 25px 28px; border-radius: 16px; background: linear-gradient(90deg,#063624f2,#0c4e36d9 56%,#0c4e3659),url('../img/court-01.jpg') center 47%/cover }
-.booking-main .booking-heading .eyebrow { color: #d3ef83 }
-.booking-main .booking-heading h1 { color: #fff }
-.booking-main .booking-heading h1 em { color: #b7eb42 }
-.booking-main .booking-heading p { max-width: 560px; color: #e5eee4 }
-.court-booking-form { grid-template-columns: minmax(0,1.1fr) minmax(310px,.9fr); align-items: start }
-.schedule-card, .payment-section { gap: 17px; border-color: #e7e6d8; border-radius: 15px; background: #fffef8; box-shadow: 0 8px 24px #1538210d }
-.payment-section { position: sticky; top: 91px }
-.app-page .ios-dock { background: #f4f6e8ed; border-color: #fff }
-.app-page .dock-item.active { color: #315d24; background: #fffef8 }
-.app-page .dock-item.active > span { color: #315d24 }
-.auth-page { background: #f5f4e9 }
-.auth-shell { grid-template-columns: minmax(0,1.05fr) minmax(390px,.95fr); place-items: stretch; align-items: center; gap: clamp(20px,4vw,62px); padding: clamp(16px,3vw,42px); background: #f5f4e9 }
-.auth-shell::before { display: none }
-.auth-promo { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(820px,calc(100vh - 32px)); overflow: hidden; padding: clamp(28px,5vw,66px); border-radius: 20px; color: #fff; background: linear-gradient(0deg,#062e22ee,#062e2230 80%),url('../img/court-01.jpg') center/cover }
-.auth-promo::after { position: absolute; z-index: -1; right: -90px; bottom: -220px; width: 400px; height: 400px; border: 35px solid #b7eb4266; border-radius: 50%; content: "" }
-.auth-promo .eyebrow { color: #d1ed81 }
-.auth-promo h2 { margin: 5px 0 12px; color: #fff; font: 800 clamp(32px,4.5vw,53px)/1.08 "Manrope"; letter-spacing: -2px }
-.auth-promo h2 em { color: #b7eb42; font-style: normal }
-.auth-promo p { max-width: 370px; color: #e5eee4; font-size: 13px; line-height: 1.7 }
-.auth-promo > a { margin-top: 14px; color: #f5f8ee; font-size: 11px; font-weight: 800 }
-.auth-card { width: min(100%,500px); justify-self: center; border-color: #e6e5d7; border-radius: 17px; background: #fffef8; box-shadow: 0 18px 50px #193b2412 }
-.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 25px; padding: 4px; border-radius: 25px; background: #f2f2e9 }
-.auth-tabs a { padding: 10px; border-radius: 20px; color: #68786a; text-align: center; font-size: 10px; font-weight: 800 }
-.auth-tabs a.active { color: #fff; background: #0b4933 }
-.auth-card h1 { color: #173c2a }
-.auth-card h1 em { color: #79a927 }
-.auth-card .eyebrow { color: #638c35 }
-.form-stack label { color: #345240 }
-.input-icon { border-color: #e1e4d7; color: #69834c }
-.input-icon:focus-within { border-color: #9dc746; box-shadow: 0 0 0 3px #a8d23b26 }
-.auth-options a, .auth-foot a { color: #39772c }
-
-@media (max-width: 820px) {
-  .program-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .about-story { grid-template-columns: 1fr }
-  .about-photo, .about-photo img { min-height: 260px }
-  .court-booking-form { grid-template-columns: 1fr }
-  .payment-section { position: static }
-  .auth-shell { grid-template-columns: minmax(0,1fr) minmax(340px,.9fr) }
-}
-@media (max-width: 700px) {
-  .topbar, .app-page .topbar { min-height: 98px; height: auto; flex-wrap: wrap; gap: 2px 6px; padding: 8px 13px }
-  .topbar .brand { font-size: 18px }
-  .topbar .brand-mark { width: 27px; height: 27px }
-  .top-actions { margin-left: auto; gap: 7px }
-  .header-dashboard, .header-logout { font-size: 9px }
-  .site-nav, .app-page .topbar .site-nav { display: flex; order: 3; flex: 0 0 100%; justify-content: space-between; gap: 2px; overflow-x: auto }
-  .site-nav a { padding: 7px 6px; font-size: 8px; white-space: nowrap }
-  .app-page .ios-dock { display: flex }
-  .landing-page .landing-nav { min-height: 98px; height: auto; flex-wrap: wrap; padding: 8px 13px }
-  .landing-page .landing-nav .site-nav { display: flex }
-  .landing-page .landing-nav .site-nav a { color: #fff }
-  .landing-hero { padding-top: 166px }
-  .landing-content { margin-top: 0 }
-  .landing-actions { gap: 12px }
-  .landing-secondary { font-size: 10px }
-  .upcoming-event-strip { gap: 10px; padding: 9px }
-  .upcoming-event-strip img { width: 78px; height: 62px }
-  .upcoming-event-strip > b { font-size: 8px }
-  .site-page { padding: 18px 14px 40px }
-  .program-card-grid { grid-template-columns: 1fr }
-  .program-card-image { height: 200px }
-  .site-callout { align-items: flex-start; flex-direction: column; padding: 19px }
-  .about-stats { grid-template-columns: repeat(2,1fr); row-gap: 18px }
-  .event-switch { max-width: 100%; overflow-x: auto }
-  .event-switch a { white-space: nowrap; padding: 8px 11px; font-size: 9px }
-  .booking-main .booking-heading { padding: 20px }
-  .auth-shell { grid-template-columns: 1fr; gap: 16px; padding: 12px }
-  .auth-promo { min-height: 235px; padding: 24px; border-radius: 15px }
-  .auth-promo h2 { font-size: 30px }
-  .auth-promo p { margin: 4px 0 }
-  .auth-promo > a { margin-top: 4px }
-  .auth-card { padding: 25px 20px }
-}
-@media (max-width: 420px) {
-  .topbar .top-actions { gap: 5px }
-  .topbar .nav-login { padding: 7px 9px }
-  .topbar .btn-small { min-height: 33px; padding: 7px 9px }
-  .site-nav a { padding: 6px 4px; font-size: 7px }
-  .upcoming-event-strip > b { display: none }
 }
