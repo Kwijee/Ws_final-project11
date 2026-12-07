@@ -1,6 +1,6 @@
 <?php $currentAdminPage=basename($_SERVER['PHP_SELF']); ?>
 <header class="admin-topbar">
- <a class="brand" href="admin.php"><span class="brand-mark">P</span><span>Paddle</span><strong>Play</strong><small>ADMIN</small></a>
+ <a class="brand" href="admin.php"><span class="brand-logo" role="img" aria-label="PaddlePlay"></span><small>ADMIN</small></a>
  <nav aria-label="Administrator navigation">
   <a class="<?= $currentAdminPage==='admin.php'?'active':'' ?>" href="admin.php">Dashboard</a>
   <a class="<?= $currentAdminPage==='admin_bookings.php'?'active':'' ?>" href="admin_bookings.php">Booking management</a>

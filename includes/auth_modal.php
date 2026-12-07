@@ -2,7 +2,7 @@
  <div class="booking-modal-backdrop" data-close-auth></div>
  <section class="booking-modal-card auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
   <button class="modal-close" type="button" aria-label="Close dialog" data-close-auth>×</button>
-  <a class="brand" href="landing.php"><span class="brand-mark">P</span><span>Paddle</span><strong>Play</strong></a>
+  <a class="brand" href="landing.php"><span class="brand-logo" role="img" aria-label="PaddlePlay"></span></a>
   <span class="eyebrow" id="auth-modal-eyebrow">WELCOME BACK</span>
   <h2 id="auth-modal-title">Sign in</h2>
   <p class="auth-modal-description" id="auth-modal-description">Sign in to manage your court time.</p>

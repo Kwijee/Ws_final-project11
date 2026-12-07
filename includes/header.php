@@ -17,7 +17,7 @@ if ($currentPage === 'landing.php') $bodyClass .= ' landing-home';
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>"></head><body class="<?= e($bodyClass) ?>">
 <?php if (!$isAuth && !$isAdminPage): ?><header class="topbar">
-<a class="brand" href="landing.php"><span class="brand-mark" aria-hidden="true">P</span><span>Paddle</span><strong>Play</strong></a>
+<a class="brand" href="landing.php"><span class="brand-logo" role="img" aria-label="PaddlePlay"></span></a>
 <nav aria-label="Main navigation">
 <?php if ($currentPage === 'landing.php'): ?>
  <a class="active" href="landing.php">Home</a>

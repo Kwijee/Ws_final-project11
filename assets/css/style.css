@@ -1796,3 +1796,26 @@ body { background: var(--paper); color: var(--ink) }
  .admin-user > span { display: none }
  .schedule-card, .payment-section { padding: 18px 14px }
 }
+
+.brand-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 176px;
+  aspect-ratio: 3.48;
+  background: url('../img/paddleplay-logo.png') center / contain no-repeat;
+}
+.landing-home .topbar .brand-logo,
+.auth-promo .brand-logo { background-image: url('../img/paddleplay-logo-light.png') }
+.footer .brand-logo,
+.booking-modal-card .brand-logo,
+.auth-modal-card .brand-logo,
+.auth-card .brand-logo { background-image: url('../img/paddleplay-logo.png') }
+.footer .brand-logo { width: 150px }
+.auth-card .brand-logo,
+.booking-modal-card .brand-logo,
+.auth-modal-card .brand-logo { width: 190px }
+
+@media (max-width: 640px) {
+  .topbar .brand-logo { width: 150px }
+  .admin-topbar .brand-logo { width: 150px }
+}
